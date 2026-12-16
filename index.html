@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio de Katia</title>
-<meta name="claude:search" content="Plantilla base de portfolio personal en blanco y negro que mezcla un estilo tierno con estética de código: garabatos, estrellitas, etiquetas arrastrables, ventanas de terminal y tipografía sans con monoespaciada. Incluye portada animada, proyectos en tarjetas tipo carpeta, sobre mí, habilidades, trayectoria y contacto. Contenido de ejemplo listo para reemplazar.">
+<meta name="claude:search" content="Plantilla base de portfolio personal en blanco y negro que mezcla un estilo tierno con estética de código: garabatos, estrellitas, etiquetas arrastrables, ventanas de terminal y tipografía sans con monoespaciada. Abre con una portada a pantalla completa con el nombre en letras gigantes que se decodifican y un fondo de caracteres que ondula y reacciona al ratón. Incluye proyectos en tarjetas tipo carpeta, sobre mí, habilidades, trayectoria y contacto. Contenido de ejemplo listo para reemplazar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -56,15 +56,26 @@ nav ul a{text-decoration:none;padding:10px 0;display:inline-block;position:relat
 nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 nav ul a:hover::after{transform:scaleX(1)}
 
-/* hero */
-.hero{position:relative;background:var(--paper);border-bottom:1.5px solid var(--line);overflow:hidden;padding-top:clamp(36px,5vw,72px)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero .hi{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.hero .top{display:flex;gap:10px;align-items:center;margin-bottom:18px}
-.hero h1{font-size:clamp(52px,10vw,132px);font-weight:500;letter-spacing:-.045em;line-height:.92}
-.hero h1 .scr{display:block;font-style:italic;font-weight:400}
-.hero .lede{font-size:clamp(18px,2vw,22px);margin:24px 0 28px;max-width:30ch}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+/* landing */
+.land{position:relative;min-height:calc(100vh - 66px);min-height:calc(100svh - 66px);display:grid;place-items:center;background:var(--paper);border-bottom:1.5px solid var(--line);overflow:hidden;padding:96px max(5vw,16px) 120px;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.land::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 50%,var(--paper) 25%,transparent 80%)}
+.land-in{text-align:center;max-width:1240px;width:100%}
+.land .top{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);margin-bottom:clamp(18px,3vw,32px);animation:rise .8s both}
+.name{font-size:clamp(72px,min(22vw,24svh),300px);font-weight:600;letter-spacing:-.065em;line-height:.8;margin:0;display:flex;flex-direction:column;align-items:center}
+.name .w{display:block;white-space:nowrap}
+.name .w2{font-style:italic;font-weight:400;-webkit-text-stroke:2px var(--ink);color:transparent;margin-top:.04em;position:relative}
+.name .w2 .hrt{-webkit-text-stroke:0;color:var(--ink);font-style:normal;font-size:.28em;vertical-align:.9em;margin-left:.1em;display:inline-block;animation:spin 6s linear infinite}
+.name .ch{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.name .ch:hover{transform:translateY(-.08em) rotate(-6deg)}
+.name .cm{display:block;font:clamp(13px,1.4vw,16px) var(--mono);letter-spacing:0;color:var(--mute);-webkit-text-stroke:0;font-style:normal}
+.land .role{font:clamp(16px,2vw,20px) var(--mono);margin:clamp(22px,3vw,36px) 0 28px;min-height:1.6em}
+.land .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
+.down i{width:1.5px;height:34px;background:var(--ink);transform-origin:top;animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.corner{position:absolute;color:var(--mute);font-size:13px}
+@media(max-width:600px){nav ul{gap:0 14px;font-size:13px;flex-wrap:nowrap;overflow-x:auto;max-width:100%}nav ul a{white-space:nowrap}nav .wrap{min-height:56px}.land .t1{left:4%!important;top:5%!important}.land .t2{right:4%!important;top:12%!important}.land .t1,.land .t2{font-size:12px}.corner{display:none}.name .w2{-webkit-text-stroke-width:1.5px}}
 .tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--bg);border:1.5px solid var(--line);font:13px var(--mono);cursor:grab;user-select:none;touch-action:none;animation:float 5s ease-in-out infinite;--r:0deg}
 .tag::before{content:"";width:9px;height:9px;background:var(--ink)}
 .tag.drag{cursor:grabbing;animation:none;box-shadow:5px 5px 0 var(--ink)}
@@ -77,12 +88,9 @@ nav ul a:hover::after{transform:scaleX(1)}
 .term .bar i:first-child{background:var(--ink)}
 .term .bar span{margin-left:auto;color:var(--mute)}
 .term pre{margin:0;padding:18px 18px 22px;font:14px/1.7 var(--mono);white-space:pre-wrap;min-height:250px}
+.about .term{margin-top:24px;animation:none}
 .term .c{color:var(--mute)}
 .cur{display:inline-block;width:.6em;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
-.polaroid{position:absolute;right:-14px;top:-40px;width:120px;padding:8px 8px 26px;background:#fff;border:1.5px solid #0b0b0b;transform:rotate(7deg);box-shadow:4px 4px 0 #0b0b0b;z-index:2;animation:float 6s ease-in-out infinite;--r:7deg}
-.polaroid::after{content:"";position:absolute;top:-10px;left:36px;width:48px;height:18px;background:#0b0b0b22;transform:rotate(-6deg)}
-.polaroid small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:12px var(--mono);color:#0b0b0b}
-.heroart{position:relative;padding-top:40px}
 
 /* marquee */
 .marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;border-bottom:1.5px solid var(--line)}
@@ -167,8 +175,7 @@ footer .wrap{border-top:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent)
 @keyframes fade{to{opacity:0;transform:translateY(-22px) rotate(90deg) scale(.4)}}
 
 @media(max-width:860px){
- .hero .grid,.about .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
- .polaroid{width:96px;right:0;top:-30px}
+ .about .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
  .tag.t3,.tag.t4{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -186,33 +193,29 @@ footer .wrap{border-top:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent)
   </ul>
 </div></nav>
 
-<header class="band hero" id="hero">
-  <span class="tag t1" style="left:6%;top:16%;--r:-3deg">diseño gráfico</span>
-  <span class="tag t2" style="left:44%;top:9%;--r:2deg;animation-delay:-1.5s">ui / ux</span>
-  <span class="tag t3" style="left:3%;bottom:12%;animation-delay:-3s">ilustración</span>
-  <span class="tag t4" style="left:40%;bottom:7%;--r:-2deg;animation-delay:-2s">front-end</span>
-  <div class="wrap grid">
-    <div class="hi">
-      <div class="top mono"><span class="star" aria-hidden="true">✳</span>portfolio — 2026</div>
-      <h1>hola, soy<span class="scr">katia ✿</span></h1>
-      <p class="lede">Diseño cosas bonitas que funcionan: identidades, interfaces y pequeñas webs con mucho cariño.</p>
-      <div class="cta">
-        <a class="btn" href="#trabajos">ver trabajos ↓</a>
-        <a class="btn ghost" href="#contacto">hablemos ♡</a>
-      </div>
-    </div>
-    <div class="heroart">
-      <div class="polaroid" aria-hidden="true">
-        <svg viewBox="0 0 100 110"><rect width="100" height="110" fill="#e9e9e6"/><circle cx="50" cy="44" r="20" fill="#0b0b0b"/><path d="M14 110 C16 80 32 70 50 70 C68 70 84 80 86 110Z" fill="#0b0b0b"/><circle cx="43" cy="44" r="2.5" fill="#fff"/><circle cx="57" cy="44" r="2.5" fill="#fff"/><path d="M44 52 Q50 57 56 52" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-        <small>it's me :)</small>
-      </div>
-      <div class="term" role="img" aria-label="Terminal con datos de Katia">
-        <div class="bar"><i></i><i></i><i></i><span class="mono">~/katia — zsh</span></div>
-        <pre id="type"></pre>
-      </div>
+<header class="land" id="hero">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <span class="corner mono" style="left:max(5vw,16px);top:22px">[ 40.41°N, 3.70°W ]</span>
+  <span class="corner mono" style="right:max(5vw,16px);top:22px">&lt;portfolio v1.0 /&gt;</span>
+  <span class="tag t1" style="left:7%;top:24%;--r:-3deg">diseño gráfico</span>
+  <span class="tag t2" style="right:8%;top:30%;--r:2deg;animation-delay:-1.5s">ui / ux</span>
+  <span class="tag t3" style="left:10%;bottom:22%;animation-delay:-3s">ilustración</span>
+  <span class="tag t4" style="right:11%;bottom:18%;--r:-2deg;animation-delay:-2s">creative code</span>
+  <div class="land-in">
+    <span class="top mono"><span class="star" aria-hidden="true">✳</span>hola, me llamo</span>
+    <h1 class="name" aria-label="Katia Yue">
+      <span class="cm" aria-hidden="true">&lt;name&gt;</span>
+      <span class="w w1" data-t="katia" aria-hidden="true">katia</span>
+      <span class="w w2" aria-hidden="true"><span data-t="yue">yue</span><span class="hrt">✦</span></span>
+      <span class="cm" aria-hidden="true">&lt;/name&gt;</span>
+    </h1>
+    <p class="role">&gt; <span id="role">diseñadora ✿</span><span class="cur"></span></p>
+    <div class="cta">
+      <a class="btn" href="#trabajos">ver trabajos ↓</a>
+      <a class="btn ghost" href="#contacto">hablemos ♡</a>
     </div>
   </div>
-  <span class="hint mono">↖ arrastra las etiquetas</span>
+  <a class="down mono" href="#trabajos">scroll<i></i></a>
 </header>
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -239,15 +242,9 @@ footer .wrap{border-top:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent)
     <h2>sobre <em>mí</em></h2>
     <p>Soy diseñadora y me encanta el punto donde se cruzan lo visual y el código. Empiezo cada proyecto con papel y lápiz y lo termino en Figma o directamente en HTML.</p>
     <p>Me gustan las cosas sencillas, los detalles que sacan una sonrisa y las interfaces que se entienden a la primera.</p>
-    <div class="code">
-      <div class="bar mono"><span>katia.json</span><span>♡</span></div>
-<pre><span class="k">{</span>
-  "ciudad": "Madrid",
-  "rol": "diseñadora visual + web",
-  "idiomas": ["español", "inglés"],
-  "café_al_día": 2,
-  "disponible": <b>true</b>
-<span class="k">}</span></pre>
+    <div class="term" role="img" aria-label="Terminal con datos de Katia">
+      <div class="bar"><i></i><i></i><i></i><span class="mono">~/katia — zsh</span></div>
+      <pre id="type"></pre>
     </div>
     <p class="sample mono">// texto de ejemplo</p>
   </div>
@@ -321,6 +318,7 @@ const links=[["Instagram","https://instagram.com/"],["Behance","https://behance.
 const terminal=[
   ["$ ","whoami"],["","katia — diseñadora ✿ + código"],["$ ","cat intereses.txt"],["","branding · ui · ilustración · web"],["$ ","ls ./proyectos"],["","brote/  lumen/  pixel-pals/  huerto/"],["$ ","echo $estado"],["","disponible para nuevos proyectos ♡"]
 ];
+const roles=["diseñadora ✿","creative coder </>","ilustradora ♡","ui / ux lover ✦"];
 const marquee=["✳ diseño gráfico","♡ ui/ux","&lt;code/&gt;","✿ ilustración","{ branding }","☺ front-end"];
 
 /* ===== DIBUJOS DE EJEMPLO (blanco y negro) ===== */
@@ -368,8 +366,54 @@ else{
     pre.innerHTML=[...out,line].join("\n")+'<span class="cur"></span>';
     if(ch>=t.length){out.push(line);li++;ch=0;setTimeout(step,420)}else setTimeout(step,55+Math.random()*60);
   };
-  setTimeout(step,700);
+  const tio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){tio.disconnect();setTimeout(step,300)}},{threshold:.4});tio.observe(pre);
 }
+
+/* nombre que se "decodifica" */
+const glyph="abcdeghknopqrsuvxyz";
+const scramble=el=>{
+  const t=el.dataset.t;let f=0;const done=t.length*6+10;
+  const tick=()=>{
+    el.innerHTML=[...t].map((c,i)=>f>=i*6+10?`<span class="ch">${c}</span>`:`<span class="ch">${glyph[Math.floor(Math.random()*glyph.length)]}</span>`).join("");
+    if(++f<=done)setTimeout(tick,28);
+  };tick();
+};
+const words=document.querySelectorAll(".name [data-t]");
+if(reduce)words.forEach(w=>w.innerHTML=[...w.dataset.t].map(c=>`<span class="ch">${c}</span>`).join(""));
+else{words.forEach((w,i)=>setTimeout(()=>scramble(w),250+i*350));
+  document.querySelector(".name").addEventListener("pointerenter",()=>words.forEach(scramble));}
+
+/* rol que se escribe y se borra */
+const roleEl=document.getElementById("role");
+if(!reduce){let ri=0,ci=roles[0].length,del=true;
+  const rt=()=>{const w=roles[ri];
+    if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;roleEl.textContent=roles[ri];return setTimeout(rt,1800)}}
+    roleEl.textContent=roles[ri].slice(0,Math.max(0,ci));setTimeout(rt,del?35:75)};
+  setTimeout(rt,2600);}
+
+/* fondo en movimiento: campo de caracteres que ondula y reacciona al ratón */
+const cv=document.getElementById("bg"),cx=cv.getContext("2d");
+const set=" ·:+✦♡";let W=0,H=0,dpr=1,mx=-999,my=-999,run=true,ink="#000";
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ink=getComputedStyle(document.body).color;draw(performance.now())};
+const draw=t=>{
+  const s=W<600?16:20;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  cx.font=`${s*.62}px "DM Mono",monospace`;cx.textAlign="center";cx.textBaseline="middle";cx.fillStyle=ink;
+  const k=t*.0006;
+  for(let y=s/2;y<H;y+=s)for(let x=s/2;x<W;x+=s){
+    let v=Math.sin(x*.012+k*1.3)+Math.sin(y*.016-k)+Math.sin((x+y)*.008+k*.7);
+    const d=Math.hypot(x-mx,y-my);if(d<180)v+=Math.cos(d*.06-t*.006)*(1-d/180)*2.4;
+    v=(v+3)/6;const i=Math.max(0,Math.min(set.length-1,Math.floor(v*v*set.length*1.25)));
+    if(i){cx.globalAlpha=.12+i*.07;cx.fillText(set[i],x,y)}
+  }cx.globalAlpha=1;
+};
+let lastF=0;const loop=t=>{if(run){if(t-lastF>33){lastF=t;draw(t)}requestAnimationFrame(loop)}};
+const rso=new ResizeObserver(size);rso.observe(cv);
+new MutationObserver(size).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",size);
+const heroEl=document.getElementById("hero");
+heroEl.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+heroEl.addEventListener("pointerleave",()=>{mx=my=-999});
+if(!reduce){const vio=new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!run){run=true;requestAnimationFrame(loop)}run=on});vio.observe(heroEl);requestAnimationFrame(loop)}
 
 /* etiquetas arrastrables */
 const hero=document.getElementById("hero");

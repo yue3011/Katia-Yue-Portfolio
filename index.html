@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Katia</title>
+<meta name="claude:search" content="Plantilla base de portfolio personal en blanco y negro que mezcla un estilo tierno con estética de código: garabatos, estrellitas, etiquetas arrastrables, ventanas de terminal y tipografía sans con monoespaciada. Incluye portada animada, proyectos en tarjetas tipo carpeta, sobre mí, habilidades, trayectoria y contacto. Contenido de ejemplo listo para reemplazar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Para usar Neue Montreal: añade sus archivos (fonts/NeueMontreal-*.woff2) y descomenta.
+@font-face{font-family:"PP Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"PP Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500 800}
+@font-face{font-family:"PP Neue Montreal Mono";src:url(fonts/NeueMontrealMono-Regular.woff2) format("woff2")}
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0b);
+--paper:light-dark(#f3f3f1,#161616);
+--ink:light-dark(#0b0b0b,#f5f5f3);
+--mute:light-dark(#6b6b6b,#9a9a9a);
+--line:light-dark(#0b0b0b,#f5f5f3);
+--sans:"PP Neue Montreal","Inter Tight",system-ui,sans-serif;
+--mono:"PP Neue Montreal Mono","DM Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--bg)}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:28px}
+h2 em{font-style:italic;font-weight:500}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:62ch}
+.mono{font-family:var(--mono);font-size:14px;letter-spacing:0}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px var(--mono);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.star{display:inline-block;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:64px;flex-wrap:wrap}
+nav .logo{font-weight:600;font-size:20px;text-decoration:none;display:flex;gap:8px;align-items:center}
+nav ul{display:flex;gap:2px 22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;padding:10px 0;display:inline-block;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav ul a:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{position:relative;background:var(--paper);border-bottom:1.5px solid var(--line);overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .hi{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .top{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,10vw,132px);font-weight:500;letter-spacing:-.045em;line-height:.92}
+.hero h1 .scr{display:block;font-style:italic;font-weight:400}
+.hero .lede{font-size:clamp(18px,2vw,22px);margin:24px 0 28px;max-width:30ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--bg);border:1.5px solid var(--line);font:13px var(--mono);cursor:grab;user-select:none;touch-action:none;animation:float 5s ease-in-out infinite;--r:0deg}
+.tag::before{content:"";width:9px;height:9px;background:var(--ink)}
+.tag.drag{cursor:grabbing;animation:none;box-shadow:5px 5px 0 var(--ink)}
+.hint{position:absolute;right:max(5vw,16px);bottom:14px;color:var(--mute)}
+
+/* terminal */
+.term{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both;position:relative}
+.term .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1.5px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
+.term .bar i:first-child{background:var(--ink)}
+.term .bar span{margin-left:auto;color:var(--mute)}
+.term pre{margin:0;padding:18px 18px 22px;font:14px/1.7 var(--mono);white-space:pre-wrap;min-height:250px}
+.term .c{color:var(--mute)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.polaroid{position:absolute;right:-14px;top:-40px;width:120px;padding:8px 8px 26px;background:#fff;border:1.5px solid #0b0b0b;transform:rotate(7deg);box-shadow:4px 4px 0 #0b0b0b;z-index:2;animation:float 6s ease-in-out infinite;--r:7deg}
+.polaroid::after{content:"";position:absolute;top:-10px;left:36px;width:48px;height:18px;background:#0b0b0b22;transform:rotate(-6deg)}
+.polaroid small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:12px var(--mono);color:#0b0b0b}
+.heroart{position:relative;padding-top:40px}
+
+/* marquee */
+.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;border-bottom:1.5px solid var(--line)}
+.marq div{display:inline-flex;gap:28px;padding:14px 0;animation:mq 28s linear infinite;font:15px var(--mono)}
+.marq span{display:inline-flex;gap:28px;align-items:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:14px var(--mono);cursor:pointer;transition:background .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:40px 28px;padding-top:18px}
+.card{position:relative;text-decoration:none;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:rise .6s both}
+.card .tab{position:absolute;top:-17px;left:0;height:18px;width:42%;background:var(--bg);border:1.5px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:0 12px;font:12px/16px var(--mono)}
+.card .box{border:1.5px solid var(--line);border-radius:0 14px 14px 14px;overflow:hidden;background:var(--bg);transition:box-shadow .35s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card:hover .box{box-shadow:8px 8px 0 var(--ink)}
+.card .thumb{aspect-ratio:4/3;border-bottom:1.5px solid var(--line);background:var(--paper);overflow:hidden}
+.card .thumb svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb svg{transform:scale(1.05)}
+.card .body{padding:16px 18px 20px}
+.card .meta{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:6px}
+.card p{color:var(--mute);margin:8px 0 0;font-size:15px}
+.card .go{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;transform:scale(0) rotate(-90deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover .go{transform:scale(1) rotate(0)}
+.sample{color:var(--mute);margin-top:28px}
+
+/* about */
+.about{background:var(--paper);border-block:1.5px solid var(--line)}
+.about .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.photo{position:relative;background:#fff;border:1.5px solid #0b0b0b;padding:12px 12px 48px;transform:rotate(-2.5deg);box-shadow:8px 8px 0 #0b0b0b;max-width:380px}
+.photo .ph{aspect-ratio:4/5;background:#e9e9e6;display:grid;place-items:center;overflow:hidden}
+.photo small{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:14px var(--mono);color:#0b0b0b}
+.photo .doodle{position:absolute;width:70px;color:var(--ink)}
+.code{margin-top:24px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.code .bar{padding:8px 14px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;color:var(--mute)}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.7 var(--mono)}
+.code .k{color:var(--mute)}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1.5px solid var(--line)}
+.sk div{padding:26px 22px 26px 0;border-bottom:1.5px solid var(--line);transition:background .25s,color .25s,padding .25s}
+.sk div:hover{background:var(--ink);color:var(--bg);padding-left:16px}
+.sk div:hover p{color:inherit}
+.sk .n{display:block;margin-bottom:22px;color:var(--mute)}
+.sk div:hover .n{color:inherit}
+.sk h3{margin-bottom:8px}
+.sk p{color:var(--mute);font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{padding:7px 14px;border:1.5px dashed var(--line);border-radius:999px;font:14px var(--mono);transition:transform .2s}
+.chips span:hover{transform:rotate(-4deg) scale(1.06);border-style:solid}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1.5px solid var(--line)}
+.tl li:first-child{border-top:1.5px solid var(--line)}
+.tl p{color:var(--mute);margin:6px 0 0}
+.tl .yr{color:var(--mute)}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.contact h2{font-size:clamp(44px,8vw,104px);letter-spacing:-.045em;line-height:.95}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contact .btn:hover{box-shadow:4px 4px 0 var(--bg)}
+.contact .btn.ghost{background:transparent;color:var(--bg)}
+.mail{font:clamp(18px,2.4vw,26px) var(--mono);word-break:break-all;margin:22px 0;display:block}
+.win{background:var(--bg);color:var(--ink);border:1.5px solid var(--bg);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 color-mix(in srgb,var(--bg) 40%,transparent);transform:rotate(2deg)}
+.win .bar{display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1.5px solid var(--ink)}
+.win .in{padding:28px 22px;text-align:center}
+.win .big{font:500 clamp(30px,4vw,44px)/1 var(--mono);margin:10px 0 6px}
+.links{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.links a{display:flex;justify-content:space-between;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;text-decoration:none;font:14px var(--mono);transition:background .2s,color .2s}
+.links a:hover{background:var(--ink);color:var(--bg)}
+#copied{margin-left:12px;font:14px var(--mono)}
+footer{background:var(--ink);color:var(--bg);padding:0 max(5vw,16px) 28px}
+footer .wrap{border-top:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.spark{position:fixed;pointer-events:none;z-index:50;font:16px var(--mono);color:var(--ink);animation:fade .8s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(-22px) rotate(90deg) scale(.4)}}
+
+@media(max-width:860px){
+ .hero .grid,.about .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+ .polaroid{width:96px;right:0;top:-30px}
+ .tag.t3,.tag.t4{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#"><span class="star" aria-hidden="true">✳</span>katia.studio</a>
+  <ul class="mono">
+    <li><a href="#trabajos">/trabajos</a></li>
+    <li><a href="#sobre-mi">/sobre-mí</a></li>
+    <li><a href="#habilidades">/habilidades</a></li>
+    <li><a href="#contacto">/contacto</a></li>
+  </ul>
+</div></nav>
+
+<header class="band hero" id="hero">
+  <span class="tag t1" style="left:6%;top:16%;--r:-3deg">diseño gráfico</span>
+  <span class="tag t2" style="left:44%;top:9%;--r:2deg;animation-delay:-1.5s">ui / ux</span>
+  <span class="tag t3" style="left:3%;bottom:12%;animation-delay:-3s">ilustración</span>
+  <span class="tag t4" style="left:40%;bottom:7%;--r:-2deg;animation-delay:-2s">front-end</span>
+  <div class="wrap grid">
+    <div class="hi">
+      <div class="top mono"><span class="star" aria-hidden="true">✳</span>portfolio — 2026</div>
+      <h1>hola, soy<span class="scr">katia ✿</span></h1>
+      <p class="lede">Diseño cosas bonitas que funcionan: identidades, interfaces y pequeñas webs con mucho cariño.</p>
+      <div class="cta">
+        <a class="btn" href="#trabajos">ver trabajos ↓</a>
+        <a class="btn ghost" href="#contacto">hablemos ♡</a>
+      </div>
+    </div>
+    <div class="heroart">
+      <div class="polaroid" aria-hidden="true">
+        <svg viewBox="0 0 100 110"><rect width="100" height="110" fill="#e9e9e6"/><circle cx="50" cy="44" r="20" fill="#0b0b0b"/><path d="M14 110 C16 80 32 70 50 70 C68 70 84 80 86 110Z" fill="#0b0b0b"/><circle cx="43" cy="44" r="2.5" fill="#fff"/><circle cx="57" cy="44" r="2.5" fill="#fff"/><path d="M44 52 Q50 57 56 52" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <small>it's me :)</small>
+      </div>
+      <div class="term" role="img" aria-label="Terminal con datos de Katia">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">~/katia — zsh</span></div>
+        <pre id="type"></pre>
+      </div>
+    </div>
+  </div>
+  <span class="hint mono">↖ arrastra las etiquetas</span>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="trabajos"><div class="wrap">
+  <div class="head">
+    <h2>trabajos <em>seleccionados</em></h2>
+    <div class="filters" role="group" aria-label="Filtrar trabajos" id="filters"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="sample mono">// contenido de ejemplo: aquí irán tus proyectos reales con sus imágenes</p>
+</div></section>
+
+<section class="band about" id="sobre-mi"><div class="wrap grid">
+  <div style="position:relative">
+    <div class="photo">
+      <div class="ph"><svg viewBox="0 0 200 250" aria-label="Espacio para tu foto" role="img"><rect width="200" height="250" fill="#e9e9e6"/><circle cx="100" cy="100" r="44" fill="#0b0b0b"/><path d="M24 250 C28 180 62 158 100 158 C138 158 172 180 176 250Z" fill="#0b0b0b"/><circle cx="84" cy="100" r="5" fill="#fff"/><circle cx="116" cy="100" r="5" fill="#fff"/><path d="M86 118 Q100 130 114 118" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="72" cy="114" r="6" fill="#fff" opacity=".35"/><circle cx="128" cy="114" r="6" fill="#fff" opacity=".35"/></svg></div>
+      <small>tu foto aquí ✿</small>
+    </div>
+    <svg class="doodle" style="right:-6px;top:-22px" viewBox="0 0 80 70" aria-hidden="true"><path d="M40 62 C10 40 4 22 16 12 C26 4 38 10 40 22 C42 10 56 4 66 12 C78 22 70 40 40 62Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="220" style="--len:220;animation:draw 2s .4s both"/></svg>
+    <svg class="doodle" style="left:-18px;bottom:24px;width:54px" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 V56 M4 30 H56 M12 12 L48 48 M48 12 L12 48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <h2>sobre <em>mí</em></h2>
+    <p>Soy diseñadora y me encanta el punto donde se cruzan lo visual y el código. Empiezo cada proyecto con papel y lápiz y lo termino en Figma o directamente en HTML.</p>
+    <p>Me gustan las cosas sencillas, los detalles que sacan una sonrisa y las interfaces que se entienden a la primera.</p>
+    <div class="code">
+      <div class="bar mono"><span>katia.json</span><span>♡</span></div>
+<pre><span class="k">{</span>
+  "ciudad": "Madrid",
+  "rol": "diseñadora visual + web",
+  "idiomas": ["español", "inglés"],
+  "café_al_día": 2,
+  "disponible": <b>true</b>
+<span class="k">}</span></pre>
+    </div>
+    <p class="sample mono">// texto de ejemplo</p>
+  </div>
+</div></section>
+
+<section class="band" id="habilidades"><div class="wrap">
+  <h2>lo que <em>hago</em></h2>
+  <div class="sk" id="sk"></div>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>trayectoria</h2>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap grid">
+  <div>
+    <p class="mono">&gt; contacto<span class="cur" style="background:currentColor"></span></p>
+    <h2>¿creamos algo juntas?</h2>
+    <span class="mail" id="mail">hola@tudominio.com</span>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="copy" type="button">copiar email</button>
+      <a class="btn ghost" href="mailto:hola@tudominio.com">escribir ↗</a>
+      <span id="copied" role="status"></span>
+    </div>
+  </div>
+  <div class="win">
+    <div class="bar mono"><span>gracias.exe</span><span>— ▢ ✕</span></div>
+    <div class="in">
+      <svg viewBox="0 0 120 70" width="120" style="margin:0 auto" aria-hidden="true"><rect x="10" y="10" width="100" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 0 L52 10 M80 0 L68 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="36" r="4" fill="currentColor"/><circle cx="76" cy="36" r="4" fill="currentColor"/><path d="M52 46 Q60 54 68 46" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div class="big">thank you!</div>
+      <p class="mono" style="margin:0 auto;color:var(--mute)">por pasarte por aquí</p>
+      <ul class="links" id="links"></ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap mono">
+  <span>© <span id="yr">2026</span> katia — hecho con ♡ y &lt;code/&gt;</span>
+  <a href="#">volver arriba ↑</a>
+</div></footer>
+
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== CONTENIDO EDITABLE ===== */
+const projects=[
+  {t:"Brote café",c:"branding",y:"2026",d:"Identidad y packaging para una cafetería de barrio.",s:"cup"},
+  {t:"Lumen studio",c:"web",y:"2026",d:"Web de portfolio para un estudio de fotografía.",s:"web"},
+  {t:"Pixel pals",c:"ilustración",y:"2025",d:"Serie de personajes en pixel art para stickers.",s:"pix"},
+  {t:"Huerto app",c:"ui/ux",y:"2025",d:"Interfaz para organizar huertos urbanos.",s:"phone"},
+  {t:"Ola sonora",c:"branding",y:"2024",d:"Cartelería y sistema visual para un festival.",s:"wave"},
+  {t:"Nube",c:"ilustración",y:"2024",d:"Ilustraciones para un cuento infantil.",s:"cloud"}
+];
+const skills=[
+  {t:"Branding",d:"Logotipos, paletas y sistemas visuales con personalidad."},
+  {t:"UI / UX",d:"Interfaces claras, accesibles y agradables de usar."},
+  {t:"Ilustración",d:"Personajes, iconos y doodles hechos a mano."},
+  {t:"Front-end",d:"Maquetación en HTML, CSS y un poco de JavaScript."}
+];
+const tools=["Figma","Illustrator","Photoshop","Procreate","HTML","CSS","JavaScript","Notion"];
+const timeline=[
+  {y:"2024 — hoy",t:"Diseñadora freelance",d:"Marcas, webs e ilustración para clientes pequeños.",w:"remoto"},
+  {y:"2022 — 2024",t:"Diseñadora UI en estudio digital",d:"Apps y webs para marcas de cultura y alimentación.",w:"Madrid"},
+  {y:"2018 — 2022",t:"Grado en Diseño",d:"Especialidad en diseño gráfico e interactivo.",w:"Madrid"}
+];
+const links=[["Instagram","https://instagram.com/"],["Behance","https://behance.net/"],["LinkedIn","https://linkedin.com/"],["GitHub","https://github.com/"]];
+const terminal=[
+  ["$ ","whoami"],["","katia — diseñadora ✿ + código"],["$ ","cat intereses.txt"],["","branding · ui · ilustración · web"],["$ ","ls ./proyectos"],["","brote/  lumen/  pixel-pals/  huerto/"],["$ ","echo $estado"],["","disponible para nuevos proyectos ♡"]
+];
+const marquee=["✳ diseño gráfico","♡ ui/ux","&lt;code/&gt;","✿ ilustración","{ branding }","☺ front-end"];
+
+/* ===== DIBUJOS DE EJEMPLO (blanco y negro) ===== */
+const K="currentColor";
+const art={
+  cup:`<path d="M140 110 H260 L248 230 H152 Z" fill="none" stroke="${K}" stroke-width="5"/><path d="M260 135 C305 135 305 195 252 198" fill="none" stroke="${K}" stroke-width="5"/><path d="M180 92 C172 76 192 66 184 50 M220 92 C212 76 232 66 224 50" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="184" cy="168" r="4" fill="${K}"/><circle cx="216" cy="168" r="4" fill="${K}"/><path d="M190 182 Q200 190 210 182" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M120 246 H280" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+  web:`<rect x="70" y="56" width="260" height="190" rx="10" fill="none" stroke="${K}" stroke-width="5"/><path d="M70 84 H330" stroke="${K}" stroke-width="5"/><circle cx="88" cy="70" r="4" fill="${K}"/><circle cx="102" cy="70" r="4" fill="${K}"/><rect x="92" y="104" width="110" height="14" fill="${K}"/><rect x="92" y="126" width="74" height="7" fill="${K}" opacity=".4"/><rect x="92" y="156" width="66" height="70" fill="none" stroke="${K}" stroke-width="4"/><rect x="168" y="156" width="66" height="70" fill="${K}"/><rect x="244" y="156" width="66" height="70" fill="none" stroke="${K}" stroke-width="4" stroke-dasharray="6 6"/><path d="M265 100 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z" fill="${K}"/>`,
+  pix:(()=>{const m=["0011111100","0111111110","1101111011","1111111111","1110110111","1111001111","0111111110","0010000100"];let s="";m.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="1")s+=`<rect x="${120+x*16}" y="${80+y*16}" width="16" height="16" fill="${K}"/>`}));return s+`<rect x="100" y="230" width="200" height="6" fill="${K}"/>`})(),
+  phone:`<rect x="146" y="34" width="108" height="232" rx="20" fill="none" stroke="${K}" stroke-width="5"/><rect x="182" y="44" width="36" height="8" rx="4" fill="${K}"/><rect x="164" y="70" width="72" height="56" rx="8" fill="${K}"/><path d="M200 116 C188 100 196 88 200 82 C204 88 212 100 200 116Z" fill="var(--bg)"/><rect x="164" y="140" width="72" height="10" rx="5" fill="none" stroke="${K}" stroke-width="3"/><rect x="164" y="160" width="52" height="10" rx="5" fill="none" stroke="${K}" stroke-width="3"/><rect x="164" y="216" width="72" height="28" rx="14" fill="${K}"/>`,
+  wave:`<rect x="120" y="36" width="160" height="228" fill="none" stroke="${K}" stroke-width="5"/><circle cx="200" cy="110" r="36" fill="${K}"/><path d="M120 190 C146 166 174 214 200 190 C226 166 254 214 280 190" stroke="${K}" stroke-width="5" fill="none"/><path d="M120 222 C146 198 174 246 200 222 C226 198 254 246 280 222" stroke="${K}" stroke-width="5" fill="none"/><text x="136" y="64" font-family="DM Mono,monospace" font-size="14" fill="${K}">OLA_SONORA</text>`,
+  cloud:`<path d="M112 186 C80 186 80 136 122 136 C128 96 188 92 198 128 C214 96 274 102 274 146 C314 146 314 186 284 186Z" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><circle cx="174" cy="158" r="5" fill="${K}"/><circle cx="222" cy="158" r="5" fill="${K}"/><path d="M188 172 Q198 180 208 172" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M154 212 l-8 20"/><path d="M198 212 l-8 20"/><path d="M242 212 l-8 20"/></g><path d="M300 60 l5 13 13 5 -13 5 -5 13 -5-13 -13-5 13-5z" fill="${K}"/>`
+};
+
+/* ===== RENDER ===== */
+const cats=["todos",...new Set(projects.map(p=>p.c))];
+let cur="todos";
+const cardsEl=document.getElementById("cards"),fil=document.getElementById("filters");
+const grid=`<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="currentColor" opacity=".25"/></pattern>`;
+const render=()=>{
+  fil.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  cardsEl.innerHTML=projects.filter(p=>cur==="todos"||p.c===cur).map((p,i)=>`<a class="card" href="#trabajos" style="animation-delay:${i*.07}s"><span class="tab">${String(projects.indexOf(p)+1).padStart(2,"0")} / ${esc(p.c)}</span><div class="box"><div class="thumb"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.t)}"><defs>${grid}</defs><rect width="400" height="300" fill="url(#dots)"/>${art[p.s]||""}</svg></div><div class="body"><div class="meta mono"><span>${esc(p.c)}</span><span>${esc(p.y)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></div><span class="go" aria-hidden="true">↗</span></a>`).join("");
+};
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.c;render()}});
+render();
+
+document.getElementById("sk").innerHTML=skills.map((s,i)=>`<div><span class="n mono">0${i+1} ✳</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
+document.getElementById("chips").innerHTML=tools.map(t=>`<span>${esc(t)}</span>`).join("");
+document.getElementById("tl").innerHTML=timeline.map(i=>`<li><span class="yr mono">${esc(i.y)}</span><div><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p></div><span class="mono">${esc(i.w)}</span></li>`).join("");
+document.getElementById("links").innerHTML=links.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}<span aria-hidden="true">↗</span></a></li>`).join("");
+const mqItems=marquee.map(m=>`<span>${m}</span>`).join("");
+document.getElementById("mq").innerHTML=`<span>${mqItems}</span><span>${mqItems}</span>`;
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* terminal que escribe */
+const pre=document.getElementById("type");
+const full=terminal.map(([p,t])=>p?`<b>${p}</b>${esc(t)}`:`<span class="c">${esc(t)}</span>`).join("\n");
+if(reduce){pre.innerHTML=full+'\n<b>$ </b><span class="cur"></span>'}
+else{
+  let li=0,ch=0;const out=[];
+  const step=()=>{
+    if(li>=terminal.length){pre.innerHTML=out.join("\n")+'\n<b>$ </b><span class="cur"></span>';return}
+    const [p,t]=terminal[li];
+    if(!p){out.push(`<span class="c">${esc(t)}</span>`);li++;ch=0;pre.innerHTML=out.join("\n")+'\n<span class="cur"></span>';setTimeout(step,350);return}
+    ch++;const line=`<b>${p}</b>${esc(t.slice(0,ch))}`;
+    pre.innerHTML=[...out,line].join("\n")+'<span class="cur"></span>';
+    if(ch>=t.length){out.push(line);li++;ch=0;setTimeout(step,420)}else setTimeout(step,55+Math.random()*60);
+  };
+  setTimeout(step,700);
+}
+
+/* etiquetas arrastrables */
+const hero=document.getElementById("hero");
+hero.querySelectorAll(".tag").forEach(tag=>{
+  let sx,sy,ox,oy;
+  tag.addEventListener("pointerdown",e=>{tag.setPointerCapture(e.pointerId);tag.classList.add("drag");const r=tag.getBoundingClientRect(),h=hero.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left-h.left;oy=r.top-h.top;tag.style.right="auto";tag.style.bottom="auto";tag.style.left=ox+"px";tag.style.top=oy+"px"});
+  tag.addEventListener("pointermove",e=>{if(!tag.classList.contains("drag"))return;const h=hero.getBoundingClientRect();tag.style.left=Math.max(0,Math.min(h.width-tag.offsetWidth,ox+e.clientX-sx))+"px";tag.style.top=Math.max(0,Math.min(h.height-tag.offsetHeight,oy+e.clientY-sy))+"px"});
+  const up=()=>tag.classList.remove("drag");
+  tag.addEventListener("pointerup",up);tag.addEventListener("pointercancel",up);
+});
+
+/* estrellitas que siguen al cursor en la portada */
+if(!reduce&&matchMedia("(pointer:fine)").matches){
+  const glyphs=["✦","✧","♡","✳","·"];let last=0;
+  hero.addEventListener("pointermove",e=>{
+    const now=performance.now();if(now-last<70)return;last=now;
+    const s=document.createElement("span");s.className="spark";s.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left=e.clientX+6+"px";s.style.top=e.clientY+6+"px";document.body.appendChild(s);
+    setTimeout(()=>s.remove(),800);
+  });
+}
+
+/* copiar email */
+const msg=document.getElementById("copied");
+document.getElementById("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("mail").textContent);msg.textContent="copiado ✓"}
+  catch(e){msg.textContent="no se pudo copiar"}
+  setTimeout(()=>msg.textContent="",2000);
+});
+}
+</script>
+</body>
+</html>

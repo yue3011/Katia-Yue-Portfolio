@@ -6,30 +6,28 @@ const $=id=>document.getElementById(id);
 const fill=(id,html)=>{const el=$(id);if(el)el.innerHTML=html;return el};
 
 /* ===== CONTENIDO EDITABLE ===== */
-const projects=[
-  {t:"Brote café",c:"branding",y:"2026",s:"cup"},
-  {t:"Lumen studio",c:"web",y:"2026",s:"web"},
-  {t:"Pixel pals",c:"ilustración",y:"2025",s:"pix"},
-  {t:"Huerto app",c:"ui/ux",y:"2025",s:"phone"},
-  {t:"Ola sonora",c:"branding",y:"2024",s:"wave"},
-  {t:"Nube",c:"ilustración",y:"2024",s:"cloud"}
+// proyectos: añade aquí cada proyecto, p. ej. {t:"Nombre",c:"branding",y:"2026",s:"cup"}
+const projects=[];
+const experience=[
+  {y:"2026 | 2025 jun — oct",t:"Operaria de línea",c:"Seat | Cupra",w:"Martorell, Barcelona",d:"Lijado de carrocerías con lijadora eléctrica e inspección de superficies para detectar y corregir defectos antes del proceso de pintura."},
+  {y:"2026 abr — jun",t:"Vendedora",c:"La casa de las carcasas",w:"Barcelona",d:"Atención al cliente y venta de fundas, protectores y accesorios para móviles, con asesoramiento según el modelo de cada dispositivo."},
+  {y:"2024 nov",t:"Event staff",c:"MIRA, digital arts festival",w:"Barcelona",d:"Atención al público en el puesto de realidad virtual: explicaba el funcionamiento de las gafas VR y el contenido de cada experiencia inmersiva."},
+  {y:"2024 jul",t:"Event staff",c:"DAEDO",w:"Barcelona",d:"Control de acceso de los competidores, revisión de las protecciones antes de cada combate y apoyo en el montaje de la instalación."},
+  {y:"2022 — 2024 feb",t:"Árbitro",c:"Fed. Catalana de taekwondo",w:"Barcelona",d:"Supervisión del marcador durante los combates para asegurar que el recuento de puntos fuera correcto y conforme al reglamento."}
 ];
-const skills=[
-  {t:"Branding",d:"Logotipos, paletas y sistemas visuales con personalidad."},
-  {t:"UI / UX",d:"Interfaces claras, accesibles y agradables de usar."},
-  {t:"Ilustración",d:"Personajes, iconos y doodles hechos a mano."},
-  {t:"Front-end",d:"Maquetación en HTML, CSS y un poco de JavaScript."}
+const education=[
+  {y:"2023 — actualidad",t:"Grado universitario",c:"Elisava",w:"Barcelona"},
+  {y:"2021 — 2023",t:"Bachillerato — Artes",c:"Escola Proa",w:"Barcelona"},
+  {y:"2017 — 2021",t:"E.S.O.",c:"Escola Mare de Déu del Carme",w:"Barcelona"}
 ];
-const tools=["Figma","Illustrator","Photoshop","Procreate","HTML","CSS","JavaScript","Notion"];
-const timeline=[
-  {y:"2024 — hoy",t:"Diseñadora freelance",d:"Marcas, webs e ilustración para clientes pequeños.",w:"remoto"},
-  {y:"2022 — 2024",t:"Diseñadora UI en estudio digital",d:"Apps y webs para marcas de cultura y alimentación.",w:"Madrid"},
-  {y:"2018 — 2022",t:"Grado en Diseño",d:"Especialidad en diseño gráfico e interactivo.",w:"Madrid"}
-];
-const links=[["Instagram","https://instagram.com/"],["Behance","https://behance.net/"],["LinkedIn","https://linkedin.com/"],["GitHub","https://github.com/yue3011"]];
-const terminal=[["$ ","whoami"],["","katia yue — diseñadora ✿ + código"],["$ ","ls ./proyectos"],["","brote/  lumen/  pixel-pals/  huerto/"],["$ ","echo $estado"],["","disponible para nuevos proyectos ♡"]];
-const roles=["diseñadora ✿","creative coder </>","ilustradora ♡","ui / ux lover ✦"];
-const marquee=["diseño gráfico","✳","<i>ui / ux</i>","✿","&lt;creative code/&gt;","♡","<i>ilustración</i>","✦","branding","☺"];
+const softSkills=["Creatividad","Perseverancia","Comunicación","Atención","Organización","Gestión del tiempo","Adaptabilidad","Trabajo en equipo"];
+const tools=["Adobe Illustrator","Photoshop","InDesign","Figma","After Effects","AutoCAD","Miro"];
+const languages=[["Castellano","nativo"],["Catalán","nativo"],["Inglés","intermedio B2"],["Chino","básico A2"]];
+const others=[["PRL sector metal","Seat | Cupra"],["Carnet de conducir","B"]];
+const links=[];
+const terminal=[["$ ","whoami"],["","katia yue — estudiante de diseño"],["$ ","cat estudios.txt"],["","grado universitario @ elisava (2023 — actualidad)"],["$ ","ls ./software"],["","illustrator  photoshop  indesign  figma  after-effects  autocad  miro"]];
+const roles=["estudiante de diseño ✿"];
+const marquee=["Adobe Illustrator","✳","<i>Photoshop</i>","✿","InDesign","♡","<i>Figma</i>","✦","After Effects","☺","<i>AutoCAD</i>","✳","Miro","♡"];
 
 /* ===== DIBUJOS DE EJEMPLO ===== */
 const K="currentColor";
@@ -46,7 +44,8 @@ const thumb=p=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" 
 
 /* ===== RENDER ===== */
 const list=$("list"),fil=$("filters");
-if(list){
+if(list&&!projects.length){fil.remove();list.outerHTML=`<div class="empty" data-r><b>próximamente ✿</b><p class="mono">// aquí irán mis proyectos</p></div>`;$("count").textContent="00"}
+else if(list){
 const cats=["todos",...new Set(projects.map(p=>p.c))];
 let cur="todos";
 const render=()=>{
@@ -59,9 +58,14 @@ const render=()=>{
 fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.k;render()}});
 render();
 }
-fill("sk",skills.map((s,i)=>`<div data-r style="transition-delay:${i*.08}s"><span class="n">0${i+1} <b>✳</b></span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join(""));
-fill("chips",tools.map(t=>`<span>${esc(t)}</span>`).join(""));
-fill("tl",timeline.map((i,k)=>`<li data-r style="transition-delay:${k*.08}s"><span class="yr">${esc(i.y)}</span><div><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p></div><span class="mono">${esc(i.w)}</span></li>`).join(""));
+const tlRow=(i,k)=>`<li data-r style="transition-delay:${k*.06}s"><span class="yr">${esc(i.y)}</span><div><h3>${esc(i.t)}</h3><span class="co">${esc(i.c)}</span>${i.d?`<p>${esc(i.d)}</p>`:""}</div><span class="mono">${esc(i.w)}</span></li>`;
+fill("exp",experience.map(tlRow).join(""));
+fill("edu",education.map(tlRow).join(""));
+const lvRow=([a,b])=>`<li>${esc(a)}${b?`<span>${esc(b)}</span>`:""}</li>`;
+fill("soft",softSkills.map(s=>lvRow([s])).join(""));
+fill("tools",tools.map(s=>lvRow([s])).join(""));
+fill("lang",languages.map(lvRow).join(""));
+fill("other",others.map(lvRow).join(""));
 fill("links",links.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener" data-c="link">${esc(n)}<span aria-hidden="true">↗</span></a></li>`).join(""));
 const mqHTML=`<span>${marquee.map(m=>`<b style="font-weight:400">${m}</b>`).join("")}</span>`;
 fill("mq",mqHTML.repeat(4));
@@ -82,7 +86,7 @@ document.querySelectorAll("[data-r],.split").forEach(el=>reduce?el.classList.add
 
 /* reloj */
 const clock=$("clock");
-const tickClock=()=>{const t=new Date().toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour12:false});clock.textContent=`madrid — ${t}`};
+const tickClock=()=>{const t=new Date().toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour12:false});clock.textContent=`barcelona — ${t}`};
 if(clock){tickClock();setInterval(tickClock,1000)}
 
 /* terminal */
@@ -120,7 +124,8 @@ hero.addEventListener("pointerleave",()=>nameEl.querySelectorAll(".ch").forEach(
 
 /* rol que se escribe y se borra */
 const roleEl=$("role");
-if(!reduce){let ri=0,ci=roles[0].length,del=true;
+if(roleEl)roleEl.textContent=roles[0];
+if(!reduce&&roles.length>1){let ri=0,ci=roles[0].length,del=true;
   const rt=()=>{if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;roleEl.textContent=roles[ri];return setTimeout(rt,1800)}}
     roleEl.textContent=roles[ri].slice(0,Math.max(0,ci));setTimeout(rt,del?32:70)};
   setTimeout(rt,3800);}

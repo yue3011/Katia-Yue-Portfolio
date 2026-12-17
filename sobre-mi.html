@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre mí — Katia Yue</title>
+<meta name="claude:search" content="Página sobre mí del portfolio de Katia Yue: presentación, foto, terminal que escribe sola, servicios, trayectoria y un gran botón al final para ver los proyectos. Estilo editorial en blanco y negro con numeración monoespaciada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="dot" aria-hidden="true"><span></span></div>
+<div id="peek" aria-hidden="true"></div>
+
+<nav aria-label="Principal" id="top"><div class="wrap">
+  <a class="logo" href="index.html" data-c="link"><b aria-hidden="true">✳</b>katia yue</a>
+  <span class="clock mono" id="clock">madrid — 00:00:00</span>
+  <ul class="mono">
+    <li><a href="index.html" data-c="link"><sup>00</sup><span class="r" data-t="inicio">inicio</span></a></li>
+    <li><a href="sobre-mi.html" data-c="link" aria-current="page"><sup>01</sup><span class="r" data-t="sobre mí">sobre mí</span></a></li>
+    <li><a href="proyectos.html" data-c="link"><sup>02</sup><span class="r" data-t="proyectos">proyectos</span></a></li>
+    <li><a href="proyectos.html#contacto" data-c="link"><sup>03</sup><span class="r" data-t="contacto">contacto</span></a></li>
+  </ul>
+</div><div id="prog"></div></nav>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="band about" id="sobre-mi"><div class="wrap">
+  <div class="sh" data-r>
+    <div><span class="idx mono">(01) — perfil</span><h2 class="split">sobre <em>mí</em></h2></div>
+    <span class="aside mono">✿ hecho a mano<br>&lt;/&gt; y con código</span>
+  </div>
+  <div class="grid">
+    <div>
+      <p class="quote split">Diseño en el punto donde lo <em>tierno</em> se cruza con lo <em>técnico</em>: marcas, interfaces y pequeñas webs que se entienden a la primera y sacan una sonrisa.</p>
+      <p data-r>Empiezo cada proyecto con papel y lápiz y lo termino en Figma o directamente en HTML. Me gustan los sistemas claros, la tipografía grande y los detalles que nadie espera.</p>
+      <div class="term" data-r>
+        <div class="tb"><i></i><i></i><i></i><span>~/katia — zsh</span></div>
+        <pre id="type"></pre>
+      </div>
+      <p class="sample mono">// texto de ejemplo</p>
+    </div>
+    <div class="side">
+      <div class="photo" data-r data-c="view" data-l="hola ✿">
+        <svg viewBox="0 0 400 500" role="img" aria-label="Espacio para tu foto"><rect width="400" height="500" fill="var(--paper)"/><g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"><path d="M200 120 C150 120 128 160 132 205 C136 250 162 280 200 280 C238 280 264 250 268 205 C272 160 250 120 200 120Z"/><path d="M132 200 C120 120 180 92 214 100 C262 108 286 150 270 214"/><path d="M90 500 C96 380 140 330 200 330 C260 330 304 380 310 500"/><path d="M180 290 V330 M220 290 V330"/><path d="M176 236 Q200 254 224 236"/></g><circle cx="176" cy="200" r="5" fill="var(--ink)"/><circle cx="224" cy="200" r="5" fill="var(--ink)"/><path d="M300 70 l6 16 16 6 -16 6 -6 16 -6-16 -16-6 16-6z" fill="var(--ink)"/><path d="M90 380 C70 365 66 352 74 344 C81 338 89 342 90 350 C91 342 99 338 106 344 C114 352 110 365 90 380Z" fill="var(--ink)"/></svg>
+        <div class="lbl"><span>img_001.jpg</span><span>tu foto aquí</span></div>
+      </div>
+      <dl class="facts" data-r>
+        <div><dt>nombre</dt><dd>Katia Yue</dd></div>
+        <div><dt>rol</dt><dd>diseñadora visual + web</dd></div>
+        <div><dt>idiomas</dt><dd>español, inglés</dd></div>
+        <div><dt>herramientas</dt><dd>figma, illustrator, código</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="servicios" style="padding-top:0"><div class="wrap">
+  <div class="sh" data-r>
+    <div><span class="idx mono">(02) — servicios</span><h2 class="split">lo que <em>hago</em></h2></div>
+    <span class="aside mono">de la idea<br>al píxel ✦</span>
+  </div>
+  <div class="sk" id="sk"></div>
+  <div class="chips" id="chips" data-r></div>
+</div></section>
+
+<section class="band" id="trayectoria" style="padding-top:0"><div class="wrap">
+  <div class="sh" data-r>
+    <div><span class="idx mono">(03) — cv</span><h2 class="split">trayectoria</h2></div>
+    <a class="aside mono" href="#" data-c="link">descargar cv ↓</a>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <a class="next" href="proyectos.html" data-c="view" data-l="ver ↗">
+    <span class="idx mono"><span>(04) — siguiente</span><span>06 proyectos</span></span>
+    <span class="t"><span>ver <em>proyectos</em></span><span class="ar" aria-hidden="true">→</span></span>
+  </a>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> katia yue — hecho con ♡ y &lt;code/&gt;</span>
+  <a href="#top" data-c="link">volver arriba ↑</a>
+</div></footer>
+
+<script src="main.js"></script>
+</body>
+</html>

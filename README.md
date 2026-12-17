@@ -5,8 +5,12 @@ https://yue3011.github.io/Katia-Yue-Portfolio/
 
 ## Cómo editar el contenido
 
-Todo el contenido está en `index.html`, dentro del bloque `CONTENIDO EDITABLE` del script:
-`projects`, `skills`, `tools`, `timeline`, `links`, `terminal` y `marquee`.
+La web tiene tres páginas: `index.html` (portada), `sobre-mi.html` y `proyectos.html`.
+Comparten los estilos en `styles.css` y las animaciones en `main.js`.
+
+Proyectos, servicios, trayectoria, enlaces y textos animados están en `main.js`, dentro del bloque `CONTENIDO EDITABLE`:
+`projects`, `skills`, `tools`, `timeline`, `links`, `terminal`, `roles` y `marquee`.
+Los textos fijos (presentación, datos, email) están en cada archivo `.html`.
 
 ## Fuentes
 

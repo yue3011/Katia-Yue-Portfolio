@@ -19,7 +19,7 @@ const tr=v=>v&&typeof v==="object"&&"es" in v?v[lang]:v;
 const T={
   "nav.home":L("inicio","home","首页"),"nav.about":L("sobre mí","about","关于我"),"nav.projects":L("proyectos","projects","项目"),"nav.contact":L("contacto","contact","联系"),
   "foot.made":L("hecho con ♡ y &lt;code/&gt;","made with ♡ and &lt;code/&gt;","用 ♡ 和 &lt;code/&gt; 制作"),"foot.top":L("volver arriba ↑","back to top ↑","回到顶部 ↑"),
-  "scroll":L("scroll down","scroll down","向下滚动"),
+  "scroll":L("desliza hacia abajo","scroll down","向下滚动"),
   "ab.idx":L("(01) — perfil","(01) — profile","(01) — 个人简介"),"ab.h":L("sobre <em>mí</em>","about <em>me</em>","关于<em>我</em>"),
   "ab.quote":L("Katia Yue, estudiante de <em>diseño</em> en Elisava, Barcelona.","Katia Yue, <em>design</em> student at Elisava, Barcelona.","Katia Yue，巴塞罗那 Elisava <em>设计</em>专业学生。"),
   "ab.hi":L("hola ✿","hi ✿","你好 ✿"),
@@ -51,11 +51,16 @@ const big=document.querySelector(".big");if(big)big.setAttribute("aria-label",bi
   const navw=document.querySelector("nav .wrap");
   if(navw)navw.append(box);else{box.classList.add("float");document.body.append(box)}
   box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.lang===lang)return;
-    try{localStorage.setItem("lang",b.dataset.lang)}catch(x){}
+    try{localStorage.setItem("lang",b.dataset.lang);sessionStorage.setItem("keepY",String(scrollY))}catch(x){}
     const u=new URL(location.href);u.searchParams.set("lang",b.dataset.lang);location.href=u.href});
   /* mantener el idioma al cambiar de página */
   document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);if(u.origin!==location.origin)return;u.searchParams.set("lang",lang);a.href=u.href});
 }
+
+/* al cambiar de idioma, volver al mismo punto de la página */
+let keepY=null;
+try{keepY=sessionStorage.getItem("keepY");sessionStorage.removeItem("keepY")}catch(e){}
+if(keepY!==null){try{history.scrollRestoration="manual"}catch(e){}}
 
 /* ===== CONTENIDO DEL CV (editable) ===== */
 // proyectos: añade aquí cada proyecto, p. ej. {t:"Nombre",c:"branding",y:"2026",s:"cup"}
@@ -257,13 +262,14 @@ if($("copy"))$("copy").addEventListener("click",async()=>{try{await navigator.cl
 /* portada: al hacer scroll hacia abajo, la flecha baja y pasa a "sobre mí" */
 const down=$("down");
 if(down){let gone=false,ty=null;
-  const go=()=>{if(gone)return;gone=true;down.classList.add("go");setTimeout(()=>location.href=down.href,reduce?0:550)};
+  const land=$("hero");
+  const go=()=>{if(gone)return;gone=true;down.classList.add("go");if(reduce){location.href=down.href;return}document.body.classList.add("exiting");land.classList.add("exit");setTimeout(()=>location.href=down.href,850)};
   addEventListener("wheel",e=>{if(e.deltaY>8)go()},{passive:true});
   addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
   addEventListener("touchmove",e=>{if(ty!==null&&ty-e.touches[0].clientY>40)go()},{passive:true});
   addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," ","Enter"].includes(e.key)&&!e.target.closest("button,input")){e.preventDefault();go()}});
   down.addEventListener("click",e=>{e.preventDefault();go()});
-  addEventListener("pageshow",()=>{gone=false;down.classList.remove("go")});
+  addEventListener("pageshow",()=>{gone=false;down.classList.remove("go");land.classList.remove("exit");document.body.classList.remove("exiting")});
 }
 
 /* transición suave entre páginas */
@@ -275,6 +281,8 @@ document.addEventListener("click",e=>{
 });
 addEventListener("pageshow",()=>document.body.classList.remove("leave"));
 
+if(keepY!==null){const y=+keepY;document.querySelectorAll("[data-r],.split").forEach(el=>el.classList.add("in"));document.querySelectorAll("body>*").forEach(el=>el.style.animation="none");
+  const sy=()=>scrollTo({top:y,behavior:"instant"});sy();requestAnimationFrame(sy);addEventListener("load",sy);document.fonts&&document.fonts.ready.then(sy)}
 if(hero)intro();
 
 }

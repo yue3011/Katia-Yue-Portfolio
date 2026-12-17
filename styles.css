@@ -297,3 +297,21 @@ nav .clock{justify-self:center}
 @media(max-width:820px){nav .wrap{grid-template-columns:auto 1fr auto}}
 @media(max-width:560px){nav .wrap{grid-template-columns:1fr auto;padding-block:6px;row-gap:0}nav ul{grid-column:1/-1;grid-row:2;justify-content:flex-start}nav ul li:first-child{display:list-item}nav .langs{grid-column:2;grid-row:1}}
 :lang(zh-Hans) h2,:lang(zh-Hans) .big,:lang(zh-Hans) .quote,:lang(zh-Hans) .next .t,:lang(zh-Hans) .empty b{letter-spacing:0}
+
+/* logo arriba a la derecha (provisional: el nombre) */
+nav .wrap{grid-template-columns:auto 1fr auto auto;grid-template-areas:"langs clock links logo";column-gap:clamp(14px,2.4vw,32px)}
+nav .langs{grid-area:langs;margin-left:-6px}
+nav .clock{grid-area:clock}
+nav ul{grid-area:links}
+nav .logo{grid-area:logo}
+.logo.float{position:fixed;top:18px;right:max(4vw,16px);z-index:50;font-weight:500;font-size:19px;letter-spacing:-.02em;display:flex;gap:8px;align-items:center;min-height:32px;color:var(--ink)}
+.logo.float b{display:inline-block;animation:spin 8s linear infinite;font-weight:400}
+.langs.float{right:auto;left:max(4vw,16px)}
+@media(max-width:820px){nav .wrap{grid-template-columns:auto 1fr auto;grid-template-areas:"langs links logo"}}
+@media(max-width:560px){nav .wrap{grid-template-columns:1fr auto;grid-template-areas:"langs logo" "links links"}nav ul{grid-area:links;justify-content:flex-start}nav .langs{grid-area:langs}nav .logo{grid-area:logo}.logo.float{font-size:16px}}
+/* transición suave portada → sobre mí */
+.land.solo{transition:transform 1s var(--ease),opacity .8s var(--out)}
+.land.solo.exit{transform:translateY(-35vh);opacity:0}
+.logo.float,.langs.float{transition:opacity .5s}
+.exiting .logo.float,.exiting .langs.float{opacity:0}
+@keyframes pagein{from{opacity:0;transform:translateY(36px)}}

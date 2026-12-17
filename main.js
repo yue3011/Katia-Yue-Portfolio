@@ -168,7 +168,7 @@ const dot=$("dot"),dl=dot.firstElementChild,peek=$("peek");
 if(fine){
   document.documentElement.classList.add("cur-on");
   let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,px=x,py=y,pr=0;
-  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;dot.classList.add("on")});
+  addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;dot.style.transform=`translate(${tx}px,${ty}px)`;dot.classList.add("on")});
   document.addEventListener("pointerleave",()=>dot.classList.remove("on"));
   addEventListener("pointerdown",()=>dot.classList.add("down"));addEventListener("pointerup",()=>dot.classList.remove("down"));
   document.addEventListener("pointerover",e=>{
@@ -178,12 +178,12 @@ if(fine){
     const row=e.target.closest(".row a");
     if(row&&innerWidth>760){const p=projects[+row.dataset.i];peek.innerHTML=thumb(p)+`<span class="lbl">${esc(p.t)} — ${esc(p.y)}</span>`;peek.classList.add("on")}else peek.classList.remove("on");
   });
-  const loopC=()=>{const k=reduce?1:.22;x+=(tx-x)*k;y+=(ty-y)*k;dot.style.transform=`translate(${x}px,${y}px)`;
+  const loopC=()=>{
     const vx=tx-px;px+=(tx-px)*.12;py+=(ty-py)*.12;pr+=((Math.max(-14,Math.min(14,vx*.15)))-pr)*.15;
     peek.style.left=px+"px";peek.style.top=py+"px";peek.style.transform=`translate(-50%,-50%) rotate(${pr}deg) scale(${peek.classList.contains("on")?1:.6})`;
     requestAnimationFrame(loopC)};loopC();
   /* botones magnéticos */
-  if(!reduce)document.querySelectorAll(".copy,nav .logo,.links a span").forEach(b=>{
+  if(!reduce)document.querySelectorAll(".copy,.links a span").forEach(b=>{
     b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
     b.addEventListener("pointerleave",()=>b.style.transform="")});
 }

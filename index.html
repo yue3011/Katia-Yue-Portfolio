@@ -495,7 +495,6 @@ const scramble=el=>{const t=el.dataset.t;let f=0;const done=t.length*5+8;
 words.forEach(settle);
 const intro=()=>{if(!reduce)words.forEach((w,i)=>setTimeout(()=>scramble(w),i*320))};
 const nameEl=document.querySelector(".name");
-if(!reduce)nameEl.addEventListener("pointerenter",()=>words.forEach(scramble));
 
 /* letras que se apartan del cursor */
 const hero=$("hero");

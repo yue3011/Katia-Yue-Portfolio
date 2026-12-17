@@ -269,3 +269,9 @@ nav ul a[aria-current=page] .r{text-decoration:underline;text-underline-offset:5
 .empty b{display:block;font-size:clamp(52px,11vw,170px);font-weight:400;font-style:italic;letter-spacing:-.06em;line-height:.95;-webkit-text-stroke:1.5px var(--ink);color:transparent;margin-bottom:16px}
 .empty p{color:var(--mute);margin:0 auto}
 .links:empty{display:none}
+
+/* portada solo con el nombre */
+.land.solo{height:100vh;height:100svh;min-height:0;grid-template-rows:1fr;padding:0 max(4vw,16px)}
+.land.solo .mid{padding:0}
+.enter-name{display:block;color:inherit}
+.land.solo .name{font-size:clamp(84px,min(24vw,30svh),360px)}

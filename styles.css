@@ -275,3 +275,8 @@ nav ul a[aria-current=page] .r{text-decoration:underline;text-underline-offset:5
 .land.solo .mid{padding:0}
 .enter-name{display:block;color:inherit}
 .land.solo .name{font-size:clamp(84px,min(24vw,30svh),360px)}
+.solo-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.land.solo .name .w2{padding-right:0;margin-right:-.04em}
+.land.solo .sub{margin:clamp(14px,2.4svh,26px) 0 0;font-size:clamp(14px,1.4vw,17px);letter-spacing:.02em}
+.land.solo .enter{margin-top:clamp(18px,3svh,32px)}
+.land.solo .name{margin-bottom:.14em}

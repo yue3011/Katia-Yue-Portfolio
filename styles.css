@@ -234,9 +234,9 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r],.js .split .wd>span,.js .rule{opacity:1!important;transform:none!important}}
 
 /* páginas */
-body{animation:pagein .7s var(--out) both}
+body>:not(#dot):not(#peek){animation:pagein .7s var(--out) both}
 @keyframes pagein{from{opacity:0}}
-body.leave{opacity:0;transition:opacity .3s}
+body.leave>:not(#dot):not(#peek){opacity:0;transition:opacity .3s}
 nav ul a[aria-current=page] .r{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .next{display:block;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,5vw,64px) 0;position:relative;overflow:hidden;isolation:isolate}
 .next::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
@@ -251,7 +251,7 @@ nav ul a[aria-current=page] .r{text-decoration:underline;text-underline-offset:5
 .next:hover .ar{transform:translateX(12px) rotate(-45deg)}
 .back{display:inline-flex;gap:8px;color:var(--mute);margin-bottom:18px}
 .back:hover{color:var(--ink)}
-@media(prefers-reduced-motion:reduce){body{animation:none}}
+@media(prefers-reduced-motion:reduce){body>*{animation:none!important}}
 
 @media(max-width:560px){nav ul li:first-child{display:none}nav ul{overflow:visible}nav .wrap{gap:8px}}
 @media(max-width:360px){nav ul a{font-size:12px}nav ul{gap:0 10px}}

@@ -271,7 +271,7 @@ nav ul a[aria-current=page] .r{text-decoration:underline;text-underline-offset:5
 .links:empty{display:none}
 
 /* portada solo con el nombre */
-.land.solo{height:100vh;height:100svh;min-height:0;grid-template-rows:1fr;padding:0 max(4vw,16px)}
+.land.solo{position:fixed;inset:0;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 max(4vw,16px)}
 .land.solo .mid{padding:0}
 .enter-name{display:block;color:inherit}
 .land.solo .name{font-size:clamp(84px,min(24vw,30svh),360px)}

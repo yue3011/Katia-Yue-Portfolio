@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katia Yue — Portfolio</title>
-<meta name="claude:search" content="Portfolio personal en blanco y negro con estilo editorial y tecnológico: líneas finas, numeración monoespaciada y tipografía grande. Abre con una pantalla de carga con un lazo que se va rellenando, una portada fija desde la que se entra al resto con un botón, una portada a pantalla completa con el nombre que se decodifica sobre un fondo de caracteres en movimiento, y un cursor de punto que cambia según lo que señala. Incluye índice de proyectos con vista previa que sigue al ratón, sobre mí, servicios, trayectoria y contacto.">
+<meta name="claude:search" content="Portfolio personal en blanco y negro con estilo editorial y tecnológico: líneas finas, numeración monoespaciada y tipografía grande. Abre con una portada fija desde la que se entra al resto con un botón, una portada a pantalla completa con el nombre que se decodifica sobre un fondo de caracteres en movimiento, y un cursor de punto que cambia según lo que señala. Incluye índice de proyectos con vista previa que sigue al ratón, sobre mí, servicios, trayectoria y contacto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -50,15 +50,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #dot.text{width:3px;height:26px;margin:-13px 0 0 -1.5px;border-radius:2px}
 #dot.down{transform:scale(.7)}
 
-/* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:max(4vw,16px);transition:transform 1s var(--ease)}
-#loader.out{transform:translateY(-100%)}
-#loader .row{display:flex;justify-content:space-between;gap:16px}
-#loader .mid{display:grid;justify-items:center;gap:18px}
-#loader .bow{width:min(260px,52vw);overflow:visible;animation:wob 2.4s ease-in-out infinite}
-@keyframes wob{50%{transform:rotate(-3deg) scale(1.03)}}
-#loader .num{font:14px var(--mono)}
-#loader .bar{height:1px;background:var(--bg);transform-origin:left;transform:scaleX(0)}
 /* bloqueo de la portada */
 html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .enter{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;margin-top:clamp(14px,2.6svh,28px);border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font:14px var(--mono);position:relative;overflow:hidden;transition:transform .35s var(--out)}
@@ -71,11 +62,7 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
 .enter.nudge{animation:nudge .6s var(--out)}
 @keyframes nudge{30%{transform:translateY(8px) scale(1.06)}60%{transform:translateY(-3px)}}
 .strip button{font:14px var(--mono);text-align:left;padding:0}
-#wipe{position:fixed;inset:0;z-index:120;background:var(--ink);transform:translateY(100%);pointer-events:none;display:grid;place-items:center;color:var(--bg)}
-#wipe.up{transform:none;transition:transform .6s var(--ease)}
-#wipe.away{transform:translateY(-100%);transition:transform .7s var(--ease)}
-#wipe svg{width:90px}
-.no-js #loader{display:none}
+
 
 /* ---------- nav ---------- */
 nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(4vw,16px)}
@@ -253,21 +240,6 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);p
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="bowshape"><path d="M100 72 C82 38 30 16 20 48 C10 80 58 98 100 80 Z"/><path d="M100 72 C118 38 170 16 180 48 C190 80 142 98 100 80 Z"/><path d="M93 82 L66 142 L82 136 L90 152 L103 86 Z"/><path d="M107 82 L134 142 L118 136 L110 152 L97 86 Z"/><ellipse cx="100" cy="76" rx="13" ry="15"/></g></defs></svg>
-<div id="loader" aria-hidden="true">
-  <div class="row mono"><span>katia yue ✳ portfolio</span><span>cargando…</span></div>
-  <div class="mid">
-    <svg class="bow" viewBox="0 0 200 160" aria-hidden="true">
-      <defs><clipPath id="fillc"><rect id="lf" x="0" y="160" width="200" height="160"/></clipPath>
-      </defs>
-      <use href="#bowshape" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/>
-      <g clip-path="url(#fillc)"><use href="#bowshape" fill="var(--bg)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/></g>
-    </svg>
-    <div class="num" id="ln">000%</div>
-  </div>
-  <div class="bar" id="lb"></div>
-</div>
-<div id="wipe" aria-hidden="true"><svg viewBox="0 0 200 160"><use href="#bowshape" fill="var(--bg)"/></svg></div>
 <div id="dot" aria-hidden="true"><span></span></div>
 <div id="peek" aria-hidden="true"></div>
 
@@ -577,15 +549,14 @@ const msg=$("copied");
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("mail").textContent);msg.textContent="copiado ✓"}catch(e){msg.textContent="no se pudo copiar"}setTimeout(()=>msg.textContent="",2000)});
 
 /* portada bloqueada: el resto se abre con el botón */
-const root=document.documentElement,wipe=$("wipe");
+const root=document.documentElement;
 let opened=false;
 const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"instant",block:"start"})};
 const open=(id="trabajos")=>{
   if(opened){go(id);return}
   opened=true;
-  if(reduce){root.classList.remove("lock");go(id);return}
-  wipe.className="up";
-  setTimeout(()=>{root.classList.remove("lock");go(id);wipe.className="away";setTimeout(()=>wipe.className="",750)},620);
+  root.classList.remove("lock");
+  const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
 };
 const startHash=location.hash.slice(1);
 if(startHash&&startHash!=="hero"&&document.getElementById(startHash)){opened=true}else root.classList.add("lock");
@@ -601,14 +572,7 @@ addEventListener("wheel",e=>{if(e.deltaY>0)nudge()},{passive:true});
 addEventListener("touchmove",nudge,{passive:true});
 addEventListener("keydown",e=>{if(!opened&&["ArrowDown","PageDown"," ","End"].includes(e.key)&&!e.target.closest("button,a,input")){e.preventDefault();nudge()}});
 
-/* pantalla de carga */
-const loader=$("loader"),ln=$("ln"),lb=$("lb"),lf=$("lf");
-if(reduce){loader.remove();intro()}
-else{const t0=Date.now(),dur=1800;let gone=false;
-  const finish=()=>{if(gone)return;gone=true;loader.classList.add("out");setTimeout(intro,250);setTimeout(()=>loader.remove(),1100)};
-  const lt=()=>{const p=Math.min(1,(Date.now()-t0)/dur),e=1-(1-p)**3;ln.textContent=String(Math.round(e*100)).padStart(3,"0")+"%";lb.style.transform=`scaleX(${e})`;lf.setAttribute("y",160-e*160);
-    if(p<1)setTimeout(lt,30);else setTimeout(finish,180)};
-  lt();setTimeout(finish,3500);}
+intro();
 }
 </script>
 </body>

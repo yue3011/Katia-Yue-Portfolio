@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Índice de proyectos del portfolio de Katia Yue con filtros por categoría y una vista previa que sigue al cursor, seguido de la sección de contacto. Estilo editorial y tecnológico en blanco y negro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612171828">
+<link rel="stylesheet" href="styles.css?v=20261217183459">
 </head>
 <body>
 
@@ -18,19 +18,19 @@
   <a class="logo" href="index.html" data-c="link"><b aria-hidden="true">✳</b>katia yue</a>
   <span class="clock mono" id="clock">barcelona — 00:00:00</span>
   <ul class="mono">
-    <li><a href="index.html" data-c="link"><sup>00</sup><span class="r" data-t="inicio">inicio</span></a></li>
-    <li><a href="sobre-mi.html" data-c="link"><sup>01</sup><span class="r" data-t="sobre mí">sobre mí</span></a></li>
-    <li><a href="proyectos.html" data-c="link" aria-current="page"><sup>02</sup><span class="r" data-t="proyectos">proyectos</span></a></li>
-    <li><a href="proyectos.html#contacto" data-c="link"><sup>03</sup><span class="r" data-t="contacto">contacto</span></a></li>
+    <li><a href="index.html" data-c="link"><sup>00</sup><span class="r" data-i="nav.home" data-t="inicio">inicio</span></a></li>
+    <li><a href="sobre-mi.html" data-c="link"><sup>01</sup><span class="r" data-i="nav.about" data-t="sobre mí">sobre mí</span></a></li>
+    <li><a href="proyectos.html" data-c="link" aria-current="page"><sup>02</sup><span class="r" data-i="nav.projects" data-t="proyectos">proyectos</span></a></li>
+    <li><a href="proyectos.html#contacto" data-c="link"><sup>03</sup><span class="r" data-i="nav.contact" data-t="contacto">contacto</span></a></li>
   </ul>
 </div><div id="prog"></div></nav>
 
 <main>
 <section class="band" id="trabajos"><div class="wrap">
-  <a class="back mono" href="sobre-mi.html" data-c="link">← sobre mí</a>
+  <a class="back mono" href="sobre-mi.html" data-c="link" data-i="pr.back">← sobre mí</a>
   <div class="sh" data-r>
-    <div><span class="idx mono">(01) — índice</span><h2 class="split">trabajos <em>seleccionados</em></h2></div>
-    <span class="aside mono"><span id="count">00</span> proyectos</span>
+    <div><span class="idx mono" data-i="pr.idx">(01) — índice</span><h2 class="split" data-i="pr.h">trabajos <em>seleccionados</em></h2></div>
+    <span class="aside mono"><span id="count">00</span> <span data-i="nav.projects">proyectos</span></span>
   </div>
   <div class="filters" role="group" aria-label="Filtrar trabajos" id="filters"></div>
   <ol class="list" id="list"></ol>
@@ -39,24 +39,24 @@
 
 <section class="band contact" id="contacto"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(02) — contacto</span></div>
-    <span class="aside mono mute">barcelona</span>
+    <div><span class="idx mono" data-i="co.idx">(02) — contacto</span></div>
+    <span class="aside mono mute" data-i="bcnl">barcelona</span>
   </div>
-  <span class="big split" aria-label="hablemos">hablemos <em>✳</em></span>
+  <span class="big split" data-i="co.big">hablemos <em>✳</em></span>
   <div class="cgrid">
     <div data-r>
       <a class="mail" id="mail" href="mailto:xyue.info@gmail.com" data-c="link">xyue.info@gmail.com</a><br>
-      <button class="copy" id="copy" type="button" data-c="link">copiar email</button><span id="copied" role="status"></span>
+      <button class="copy" id="copy" type="button" data-c="link" data-i="co.copy">copiar email</button><span id="copied" role="status"></span>
     </div>
     <ul class="links" id="links" data-r></ul>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="yr">2026</span> katia yue — hecho con ♡ y &lt;code/&gt;</span>
-  <a href="#top" data-c="link">volver arriba ↑</a>
+  <span>© <span id="yr">2026</span> katia yue — <span data-i="foot.made">hecho con ♡ y &lt;code/&gt;</span></span>
+  <a href="#top" data-c="link" data-i="foot.top">volver arriba ↑</a>
 </div></footer>
 
-<script src="main.js?v=202612171828"></script>
+<script src="main.js?v=20261217183459"></script>
 </body>
 </html>

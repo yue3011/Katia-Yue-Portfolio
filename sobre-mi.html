@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Página sobre mí del portfolio de Katia Yue, estudiante de diseño en Elisava (Barcelona): foto, terminal animada, experiencia, educación, skills personales y de software, idiomas y otros datos de su currículum, y un botón final para ver los proyectos. Estilo editorial en blanco y negro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612171828">
+<link rel="stylesheet" href="styles.css?v=20261217183459">
 </head>
 <body>
 
@@ -18,36 +18,36 @@
   <a class="logo" href="index.html" data-c="link"><b aria-hidden="true">✳</b>katia yue</a>
   <span class="clock mono" id="clock">barcelona — 00:00:00</span>
   <ul class="mono">
-    <li><a href="index.html" data-c="link"><sup>00</sup><span class="r" data-t="inicio">inicio</span></a></li>
-    <li><a href="sobre-mi.html" data-c="link" aria-current="page"><sup>01</sup><span class="r" data-t="sobre mí">sobre mí</span></a></li>
-    <li><a href="proyectos.html" data-c="link"><sup>02</sup><span class="r" data-t="proyectos">proyectos</span></a></li>
-    <li><a href="proyectos.html#contacto" data-c="link"><sup>03</sup><span class="r" data-t="contacto">contacto</span></a></li>
+    <li><a href="index.html" data-c="link"><sup>00</sup><span class="r" data-i="nav.home" data-t="inicio">inicio</span></a></li>
+    <li><a href="sobre-mi.html" data-c="link" aria-current="page"><sup>01</sup><span class="r" data-i="nav.about" data-t="sobre mí">sobre mí</span></a></li>
+    <li><a href="proyectos.html" data-c="link"><sup>02</sup><span class="r" data-i="nav.projects" data-t="proyectos">proyectos</span></a></li>
+    <li><a href="proyectos.html#contacto" data-c="link"><sup>03</sup><span class="r" data-i="nav.contact" data-t="contacto">contacto</span></a></li>
   </ul>
 </div><div id="prog"></div></nav>
 
 <section class="band about" id="sobre-mi"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(01) — perfil</span><h2 class="split">sobre <em>mí</em></h2></div>
+    <div><span class="idx mono" data-i="ab.idx">(01) — perfil</span><h2 class="split" data-i="ab.h">sobre <em>mí</em></h2></div>
     <span class="aside mono">elisava<br>barcelona</span>
   </div>
   <div class="grid">
     <div>
-      <p class="quote split">Katia Yue, estudiante de <em>diseño</em> en Elisava, Barcelona.</p>
+      <p class="quote split" data-i="ab.quote">Katia Yue, estudiante de <em>diseño</em> en Elisava, Barcelona.</p>
       <div class="term" data-r>
         <div class="tb"><i></i><i></i><i></i><span>~/katia — zsh</span></div>
         <pre id="type"></pre>
       </div>
     </div>
     <div class="side">
-      <div class="photo" data-r data-c="bw" data-l="hola ✿">
-        <img src="img/katia.jpg" alt="Retrato de Katia Yue" width="800" height="1000" loading="lazy">
-        <div class="lbl"><span>katia_yue.jpg</span><span>hola ✿</span></div>
+      <div class="photo" data-r data-c="bw" data-l="hola ✿" data-il="ab.hi">
+        <img src="img/katia.jpg" alt="Katia Yue" width="800" height="1000" loading="lazy">
+        <div class="lbl"><span>katia_yue.jpg</span><span data-i="ab.hi">hola ✿</span></div>
       </div>
       <dl class="facts" data-r>
-        <div><dt>nombre</dt><dd>Katia Yue</dd></div>
-        <div><dt>rol</dt><dd>estudiante de diseño</dd></div>
-        <div><dt>estudios</dt><dd>Elisava</dd></div>
-        <div><dt>ciudad</dt><dd>Barcelona</dd></div>
+        <div><dt data-i="f.name">nombre</dt><dd>Katia Yue</dd></div>
+        <div><dt data-i="f.role">rol</dt><dd data-i="role">estudiante de diseño</dd></div>
+        <div><dt data-i="f.studies">estudios</dt><dd>Elisava</dd></div>
+        <div><dt data-i="f.city">ciudad</dt><dd data-i="bcn">Barcelona</dd></div>
       </dl>
     </div>
   </div>
@@ -55,7 +55,7 @@
 
 <section class="band" id="experiencia" style="padding-top:0"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(02) — cv</span><h2 class="split">experiencia</h2></div>
+    <div><span class="idx mono">(02) — cv</span><h2 class="split" data-i="ex.h">experiencia</h2></div>
     <span class="aside mono">2022 — 2026</span>
   </div>
   <ol class="tl" id="exp"></ol>
@@ -63,45 +63,45 @@
 
 <section class="band" id="educacion" style="padding-top:0"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(03) — estudios</span><h2 class="split">educación</h2></div>
-    <span class="aside mono">2017 — actualidad</span>
+    <div><span class="idx mono" data-i="ed.idx">(03) — estudios</span><h2 class="split" data-i="ed.h">educación</h2></div>
+    <span class="aside mono" data-i="ed.aside">2017 — actualidad</span>
   </div>
   <ol class="tl" id="edu"></ol>
 </div></section>
 
 <section class="band" id="skills" style="padding-top:0"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(04) — skills</span><h2 class="split">lo que <em>sé hacer</em></h2></div>
-    <span class="aside mono">personales ✿<br>+ software</span>
+    <div><span class="idx mono">(04) — skills</span><h2 class="split" data-i="sk.h">lo que <em>sé hacer</em></h2></div>
+    <span class="aside mono" data-i="sk.aside">personales ✿<br>+ software</span>
   </div>
   <div class="cols">
-    <div data-r><span class="lab">personales</span><ul class="lv" id="soft"></ul></div>
-    <div data-r><span class="lab">software</span><ul class="lv" id="tools"></ul></div>
+    <div data-r><span class="lab" data-i="sk.p">personales</span><ul class="lv" id="soft"></ul></div>
+    <div data-r><span class="lab" data-i="sk.s">software</span><ul class="lv" id="tools"></ul></div>
   </div>
 </div></section>
 
 <section class="band" id="idiomas" style="padding-top:0"><div class="wrap">
   <div class="sh" data-r>
-    <div><span class="idx mono">(05) — más</span><h2 class="split">idiomas <em>y otros</em></h2></div>
+    <div><span class="idx mono" data-i="mo.idx">(05) — más</span><h2 class="split" data-i="mo.h">idiomas <em>y otros</em></h2></div>
   </div>
   <div class="cols">
-    <div data-r><span class="lab">idiomas</span><ul class="lv" id="lang"></ul></div>
-    <div data-r><span class="lab">otros</span><ul class="lv" id="other"></ul></div>
+    <div data-r><span class="lab" data-i="mo.l">idiomas</span><ul class="lv" id="lang"></ul></div>
+    <div data-r><span class="lab" data-i="mo.o">otros</span><ul class="lv" id="other"></ul></div>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <a class="next" href="proyectos.html" data-c="view" data-l="ver ↗">
-    <span class="idx mono"><span>(06) — siguiente</span><span>próximamente</span></span>
-    <span class="t"><span>ver <em>proyectos</em></span><span class="ar" aria-hidden="true">→</span></span>
+  <a class="next" href="proyectos.html" data-c="view" data-l="ver ↗" data-il="view">
+    <span class="idx mono"><span data-i="nx.idx">(06) — siguiente</span><span data-i="soon">próximamente</span></span>
+    <span class="t"><span data-i="nx.t">ver <em>proyectos</em></span><span class="ar" aria-hidden="true">→</span></span>
   </a>
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="yr">2026</span> katia yue — hecho con ♡ y &lt;code/&gt;</span>
-  <a href="#top" data-c="link">volver arriba ↑</a>
+  <span>© <span id="yr">2026</span> katia yue — <span data-i="foot.made">hecho con ♡ y &lt;code/&gt;</span></span>
+  <a href="#top" data-c="link" data-i="foot.top">volver arriba ↑</a>
 </div></footer>
 
-<script src="main.js?v=202612171828"></script>
+<script src="main.js?v=20261217183459"></script>
 </body>
 </html>

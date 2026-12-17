@@ -5,28 +5,85 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const fill=(id,html)=>{const el=$(id);if(el)el.innerHTML=html;return el};
 
-/* ===== CONTENIDO EDITABLE ===== */
+/* ===== IDIOMA ===== */
+const LANGS=[["es","ES"],["zh","中文"],["en","EN"]];
+let lang="es";
+try{const q=new URLSearchParams(location.search).get("lang");lang=q||localStorage.getItem("lang")||"es"}catch(e){}
+if(!LANGS.some(l=>l[0]===lang))lang="es";
+try{localStorage.setItem("lang",lang)}catch(e){}
+document.documentElement.lang=lang==="zh"?"zh-Hans":lang;
+const L=(es,en,zh)=>({es,en,zh});
+const tr=v=>v&&typeof v==="object"&&"es" in v?v[lang]:v;
+
+/* textos fijos de las páginas */
+const T={
+  "nav.home":L("inicio","home","首页"),"nav.about":L("sobre mí","about","关于我"),"nav.projects":L("proyectos","projects","项目"),"nav.contact":L("contacto","contact","联系"),
+  "foot.made":L("hecho con ♡ y &lt;code/&gt;","made with ♡ and &lt;code/&gt;","用 ♡ 和 &lt;code/&gt; 制作"),"foot.top":L("volver arriba ↑","back to top ↑","回到顶部 ↑"),
+  "scroll":L("scroll down","scroll down","向下滚动"),
+  "ab.idx":L("(01) — perfil","(01) — profile","(01) — 个人简介"),"ab.h":L("sobre <em>mí</em>","about <em>me</em>","关于<em>我</em>"),
+  "ab.quote":L("Katia Yue, estudiante de <em>diseño</em> en Elisava, Barcelona.","Katia Yue, <em>design</em> student at Elisava, Barcelona.","Katia Yue，巴塞罗那 Elisava <em>设计</em>专业学生。"),
+  "ab.hi":L("hola ✿","hi ✿","你好 ✿"),
+  "f.name":L("nombre","name","姓名"),"f.role":L("rol","role","身份"),"role":L("estudiante de diseño","design student","设计专业学生"),
+  "f.studies":L("estudios","studies","学校"),"f.city":L("ciudad","city","城市"),"bcn":L("Barcelona","Barcelona","巴塞罗那"),"bcnl":L("barcelona","barcelona","巴塞罗那"),
+  "ex.h":L("experiencia","experience","工作经历"),
+  "ed.idx":L("(03) — estudios","(03) — studies","(03) — 学历"),"ed.h":L("educación","education","教育背景"),"ed.aside":L("2017 — actualidad","2017 — present","2017 — 至今"),
+  "sk.h":L("lo que <em>sé hacer</em>","what <em>I can do</em>","我的<em>技能</em>"),"sk.aside":L("personales ✿<br>+ software","personal ✿<br>+ software","个人能力 ✿<br>+ 软件"),
+  "sk.p":L("personales","personal","个人能力"),"sk.s":L("software","software","软件"),
+  "mo.idx":L("(05) — más","(05) — more","(05) — 更多"),"mo.h":L("idiomas <em>y otros</em>","languages <em>&amp; more</em>","语言<em>与其他</em>"),
+  "mo.l":L("idiomas","languages","语言"),"mo.o":L("otros","other","其他"),
+  "view":L("ver ↗","view ↗","查看 ↗"),"nx.idx":L("(06) — siguiente","(06) — next","(06) — 下一页"),"soon":L("próximamente","coming soon","即将推出"),
+  "nx.t":L("ver <em>proyectos</em>","see <em>projects</em>","查看<em>项目</em>"),
+  "pr.back":L("← sobre mí","← about","← 关于我"),"pr.idx":L("(01) — índice","(01) — index","(01) — 目录"),"pr.h":L("trabajos <em>seleccionados</em>","selected <em>work</em>","精选<em>作品</em>"),
+  "pr.empty":L("próximamente ✿","coming soon ✿","即将推出 ✿"),"pr.emptyp":L("// aquí irán mis proyectos","// my projects will be here","// 我的项目将在这里展示"),
+  "co.idx":L("(02) — contacto","(02) — contact","(02) — 联系"),"co.big":L("hablemos <em>✳</em>","let's talk <em>✳</em>","聊聊吧 <em>✳</em>"),
+  "co.copy":L("copiar email","copy email","复制邮箱"),"co.ok":L("copiado ✓","copied ✓","已复制 ✓"),"co.err":L("no se pudo copiar","couldn't copy","复制失败"),
+  "clock":L("barcelona","barcelona","巴塞罗那")
+};
+const t=k=>T[k]?T[k][lang]:"";
+document.querySelectorAll("[data-i]").forEach(el=>{const v=t(el.dataset.i);if(v){el.innerHTML=v;if(el.dataset.t!==undefined)el.dataset.t=el.textContent}});
+document.querySelectorAll("[data-il]").forEach(el=>{const v=t(el.dataset.il);if(v)el.dataset.l=v});
+const big=document.querySelector(".big");if(big)big.setAttribute("aria-label",big.textContent);
+
+/* selector de idioma: arriba a la derecha */
+{
+  const box=document.createElement("div");box.className="langs";box.setAttribute("role","group");box.setAttribute("aria-label","idioma / language / 语言");
+  box.innerHTML=LANGS.map(([k,n])=>`<button type="button" data-c="link" data-lang="${k}" aria-pressed="${k===lang}" lang="${k==="zh"?"zh-Hans":k}">${n}</button>`).join("");
+  const navw=document.querySelector("nav .wrap");
+  if(navw)navw.append(box);else{box.classList.add("float");document.body.append(box)}
+  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.lang===lang)return;
+    try{localStorage.setItem("lang",b.dataset.lang)}catch(x){}
+    const u=new URL(location.href);u.searchParams.set("lang",b.dataset.lang);location.href=u.href});
+  /* mantener el idioma al cambiar de página */
+  document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);if(u.origin!==location.origin)return;u.searchParams.set("lang",lang);a.href=u.href});
+}
+
+/* ===== CONTENIDO DEL CV (editable) ===== */
 // proyectos: añade aquí cada proyecto, p. ej. {t:"Nombre",c:"branding",y:"2026",s:"cup"}
 const projects=[];
 const experience=[
-  {y:"2026 | 2025 jun — oct",t:"Operaria de línea",c:"Seat | Cupra",w:"Martorell, Barcelona",d:"Lijado de carrocerías con lijadora eléctrica e inspección de superficies para detectar y corregir defectos antes del proceso de pintura."},
-  {y:"2026 abr — jun",t:"Vendedora",c:"La casa de las carcasas",w:"Barcelona",d:"Atención al cliente y venta de fundas, protectores y accesorios para móviles, con asesoramiento según el modelo de cada dispositivo."},
-  {y:"2024 nov",t:"Event staff",c:"MIRA, digital arts festival",w:"Barcelona",d:"Atención al público en el puesto de realidad virtual: explicaba el funcionamiento de las gafas VR y el contenido de cada experiencia inmersiva."},
-  {y:"2024 jul",t:"Event staff",c:"DAEDO",w:"Barcelona",d:"Control de acceso de los competidores, revisión de las protecciones antes de cada combate y apoyo en el montaje de la instalación."},
-  {y:"2022 — 2024 feb",t:"Árbitro",c:"Fed. Catalana de taekwondo",w:"Barcelona",d:"Supervisión del marcador durante los combates para asegurar que el recuento de puntos fuera correcto y conforme al reglamento."}
+  {y:L("2026 | 2025 jun — oct","2026 | 2025 Jun — Oct","2026 | 2025年6月 — 10月"),t:L("Operaria de línea","Production line operator","生产线操作员"),c:"Seat | Cupra",w:L("Martorell, Barcelona","Martorell, Barcelona","巴塞罗那 Martorell"),
+   d:L("Lijado de carrocerías con lijadora eléctrica e inspección de superficies para detectar y corregir defectos antes del proceso de pintura.","Sanding car bodies with an electric sander and inspecting surfaces to detect and correct defects before the painting process.","使用电动打磨机打磨车身，并在喷漆前检查表面，发现并修正瑕疵。")},
+  {y:L("2026 abr — jun","2026 Apr — Jun","2026年4月 — 6月"),t:L("Vendedora","Sales assistant","销售员"),c:"La casa de las carcasas",w:L("Barcelona","Barcelona","巴塞罗那"),
+   d:L("Atención al cliente y venta de fundas, protectores y accesorios para móviles, con asesoramiento según el modelo de cada dispositivo.","Customer service and sales of phone cases, screen protectors and accessories, advising according to each device model.","接待顾客并销售手机壳、保护膜和配件，根据不同机型提供建议。")},
+  {y:L("2024 nov","2024 Nov","2024年11月"),t:L("Event staff","Event staff","活动工作人员"),c:"MIRA, digital arts festival",w:L("Barcelona","Barcelona","巴塞罗那"),
+   d:L("Atención al público en el puesto de realidad virtual: explicaba el funcionamiento de las gafas VR y el contenido de cada experiencia inmersiva.","Visitor service at the virtual reality stand: explaining how the VR headsets worked and the content of each immersive experience.","在虚拟现实展位接待观众：讲解 VR 眼镜的使用方法和每个沉浸式体验的内容。")},
+  {y:L("2024 jul","2024 Jul","2024年7月"),t:L("Event staff","Event staff","活动工作人员"),c:"DAEDO",w:L("Barcelona","Barcelona","巴塞罗那"),
+   d:L("Control de acceso de los competidores, revisión de las protecciones antes de cada combate y apoyo en el montaje de la instalación.","Competitor access control, checking protective gear before each bout and helping set up the venue.","负责选手入场管理，在每场比赛前检查护具，并协助场地搭建。")},
+  {y:L("2022 — 2024 feb","2022 — 2024 Feb","2022 — 2024年2月"),t:L("Árbitro","Referee","裁判"),c:L("Fed. Catalana de taekwondo","Catalan Taekwondo Federation","加泰罗尼亚跆拳道协会"),w:L("Barcelona","Barcelona","巴塞罗那"),
+   d:L("Supervisión del marcador durante los combates para asegurar que el recuento de puntos fuera correcto y conforme al reglamento.","Supervising the scoreboard during bouts to make sure the point count was correct and followed the rules.","比赛中监督计分板，确保计分准确并符合规则。")}
 ];
 const education=[
-  {y:"2023 — actualidad",t:"Grado universitario",c:"Elisava",w:"Barcelona"},
-  {y:"2021 — 2023",t:"Bachillerato — Artes",c:"Escola Proa",w:"Barcelona"},
-  {y:"2017 — 2021",t:"E.S.O.",c:"Escola Mare de Déu del Carme",w:"Barcelona"}
+  {y:L("2023 — actualidad","2023 — present","2023 — 至今"),t:L("Grado universitario","Bachelor's degree","本科"),c:"Elisava",w:L("Barcelona","Barcelona","巴塞罗那")},
+  {y:"2021 — 2023",t:L("Bachillerato — Artes","Baccalaureate — Arts","高中 — 艺术方向"),c:"Escola Proa",w:L("Barcelona","Barcelona","巴塞罗那")},
+  {y:"2017 — 2021",t:L("E.S.O.","Secondary school (E.S.O.)","初中 (E.S.O.)"),c:"Escola Mare de Déu del Carme",w:L("Barcelona","Barcelona","巴塞罗那")}
 ];
-const softSkills=["Creatividad","Perseverancia","Comunicación","Atención","Organización","Gestión del tiempo","Adaptabilidad","Trabajo en equipo"];
+const softSkills=[L("Creatividad","Creativity","创造力"),L("Perseverancia","Perseverance","毅力"),L("Comunicación","Communication","沟通能力"),L("Atención","Attention to detail","专注细致"),L("Organización","Organisation","组织能力"),L("Gestión del tiempo","Time management","时间管理"),L("Adaptabilidad","Adaptability","适应能力"),L("Trabajo en equipo","Teamwork","团队合作")];
 const tools=["Adobe Illustrator","Photoshop","InDesign","Figma","After Effects","AutoCAD","Miro"];
-const languages=[["Castellano","nativo"],["Catalán","nativo"],["Inglés","intermedio B2"],["Chino","básico A2"]];
-const others=[["PRL sector metal","Seat | Cupra"],["Carnet de conducir","B"]];
+const languages=[[L("Castellano","Spanish","西班牙语"),L("nativo","native","母语")],[L("Catalán","Catalan","加泰罗尼亚语"),L("nativo","native","母语")],[L("Inglés","English","英语"),L("intermedio B2","intermediate B2","中级 B2")],[L("Chino","Chinese","中文"),L("básico A2","basic A2","基础 A2")]];
+const others=[[L("PRL sector metal","Occupational safety (metal sector)","金属行业职业安全培训"),"Seat | Cupra"],[L("Carnet de conducir","Driving licence","驾照"),"B"]];
 const links=[];
-const terminal=[["$ ","whoami"],["","katia yue — estudiante de diseño"],["$ ","cat estudios.txt"],["","grado universitario @ elisava (2023 — actualidad)"],["$ ","ls ./software"],["","illustrator  photoshop  indesign  figma  after-effects  autocad  miro"]];
-const roles=["estudiante de diseño ✿"];
+const terminal=[["$ ","whoami"],["",tr(L("katia yue — estudiante de diseño","katia yue — design student","katia yue — 设计专业学生"))],["$ ","cat "+tr(L("estudios","studies","学历"))+".txt"],["",tr(L("grado universitario @ elisava (2023 — actualidad)","bachelor's degree @ elisava (2023 — present)","本科 @ elisava（2023 — 至今）"))],["$ ","ls ./software"],["","illustrator  photoshop  indesign  figma  after-effects  autocad  miro"]];
+const roles=[tr(L("estudiante de diseño ✿","design student ✿","设计专业学生 ✿"))];
 const marquee=["Adobe Illustrator","✳","<i>Photoshop</i>","✿","InDesign","♡","<i>Figma</i>","✦","After Effects","☺","<i>AutoCAD</i>","✳","Miro","♡"];
 
 /* ===== DIBUJOS DE EJEMPLO ===== */
@@ -44,7 +101,7 @@ const thumb=p=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" 
 
 /* ===== RENDER ===== */
 const list=$("list"),fil=$("filters");
-if(list&&!projects.length){fil.remove();list.outerHTML=`<div class="empty" data-r><b>próximamente ✿</b><p class="mono">// aquí irán mis proyectos</p></div>`;$("count").textContent="00"}
+if(list&&!projects.length){fil.remove();list.outerHTML=`<div class="empty" data-r><b>${t("pr.empty")}</b><p class="mono">${t("pr.emptyp")}</p></div>`;$("count").textContent="00"}
 else if(list){
 const cats=["todos",...new Set(projects.map(p=>p.c))];
 let cur="todos";
@@ -58,10 +115,10 @@ const render=()=>{
 fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.k;render()}});
 render();
 }
-const tlRow=(i,k)=>`<li data-r style="transition-delay:${k*.06}s"><span class="yr">${esc(i.y)}</span><div><h3>${esc(i.t)}</h3><span class="co">${esc(i.c)}</span>${i.d?`<p>${esc(i.d)}</p>`:""}</div><span class="mono">${esc(i.w)}</span></li>`;
+const tlRow=(i,k)=>`<li data-r style="transition-delay:${k*.06}s"><span class="yr">${esc(tr(i.y))}</span><div><h3>${esc(tr(i.t))}</h3><span class="co">${esc(tr(i.c))}</span>${i.d?`<p>${esc(tr(i.d))}</p>`:""}</div><span class="mono">${esc(tr(i.w))}</span></li>`;
 fill("exp",experience.map(tlRow).join(""));
 fill("edu",education.map(tlRow).join(""));
-const lvRow=([a,b])=>`<li>${esc(a)}${b?`<span>${esc(b)}</span>`:""}</li>`;
+const lvRow=([a,b])=>`<li>${esc(tr(a))}${b?`<span>${esc(tr(b))}</span>`:""}</li>`;
 fill("soft",softSkills.map(s=>lvRow([s])).join(""));
 fill("tools",tools.map(s=>lvRow([s])).join(""));
 fill("lang",languages.map(lvRow).join(""));
@@ -86,7 +143,7 @@ document.querySelectorAll("[data-r],.split").forEach(el=>reduce?el.classList.add
 
 /* reloj */
 const clock=$("clock");
-const tickClock=()=>{const t=new Date().toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour12:false});clock.textContent=`barcelona — ${t}`};
+const tickClock=()=>{const t=new Date().toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour12:false});clock.textContent=`${T.clock[lang]} — ${t}`};
 if(clock){tickClock();setInterval(tickClock,1000)}
 
 /* terminal */
@@ -195,15 +252,18 @@ if(fine){
 
 /* copiar email */
 const msg=$("copied");
-if($("copy"))$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("mail").textContent);msg.textContent="copiado ✓"}catch(e){msg.textContent="no se pudo copiar"}setTimeout(()=>msg.textContent="",2000)});
+if($("copy"))$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("mail").textContent);msg.textContent=t("co.ok")}catch(e){msg.textContent=t("co.err")}setTimeout(()=>msg.textContent="",2000)});
 
-/* portada: no hay scroll, el botón lleva a la siguiente página; si intentas bajar, el botón da un saltito */
-const enter=document.querySelector(".enter");
-if(enter){let nt=0;
-  const nudge=()=>{const n=Date.now();if(n-nt<700)return;nt=n;enter.classList.remove("nudge");void enter.offsetWidth;enter.classList.add("nudge")};
-  addEventListener("wheel",e=>{if(e.deltaY>0)nudge()},{passive:true});
-  addEventListener("touchmove",nudge,{passive:true});
-  addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," ","End"].includes(e.key)&&!e.target.closest("button,a,input")){e.preventDefault();nudge()}});
+/* portada: al hacer scroll hacia abajo, la flecha baja y pasa a "sobre mí" */
+const down=$("down");
+if(down){let gone=false,ty=null;
+  const go=()=>{if(gone)return;gone=true;down.classList.add("go");setTimeout(()=>location.href=down.href,reduce?0:550)};
+  addEventListener("wheel",e=>{if(e.deltaY>8)go()},{passive:true});
+  addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
+  addEventListener("touchmove",e=>{if(ty!==null&&ty-e.touches[0].clientY>40)go()},{passive:true});
+  addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," ","Enter"].includes(e.key)&&!e.target.closest("button,input")){e.preventDefault();go()}});
+  down.addEventListener("click",e=>{e.preventDefault();go()});
+  addEventListener("pageshow",()=>{gone=false;down.classList.remove("go")});
 }
 
 /* transición suave entre páginas */
